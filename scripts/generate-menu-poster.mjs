@@ -6,8 +6,8 @@ import QRCode from "qrcode";
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDirectory = resolve(projectRoot, "public");
 const menuData = JSON.parse(await readFile(resolve(projectRoot, "menu-data.json"), "utf8"));
-const markData = await readFile(resolve(projectRoot, "assets", "pika-piko-mark.svg"));
-const markHref = `data:image/svg+xml;base64,${markData.toString("base64")}`;
+const logoData = await readFile(resolve(projectRoot, "assets", "pika-piko-logo.webp"));
+const logoHref = `data:image/webp;base64,${logoData.toString("base64")}`;
 const menuUrl = new URL(
   process.env.MENU_URL || "https://pikapiko-cafe.my.id/menu.html"
 );
@@ -155,14 +155,21 @@ const qrData = `data:image/svg+xml;base64,${Buffer.from(qrSvg).toString("base64"
 const posterSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 1123 794" role="img" aria-labelledby="poster-title poster-description">
   <title id="poster-title">Menu Pika Piko Cafe · A4 landscape</title>
   <desc id="poster-description">Menu bilingual dengan QR code menuju ${escapeXml(menuUrl.href)}.</desc>
+  <defs>
+    <clipPath id="pika-piko-logo-crop" clipPathUnits="objectBoundingBox">
+      <ellipse cx=".5104" cy=".4846" rx=".46875" ry=".4255"/>
+    </clipPath>
+  </defs>
   <rect width="1123" height="794" fill="#f5f0e7"/>
-  <image x="36" y="25" width="48" height="48" href="${markHref}" preserveAspectRatio="xMidYMid meet"/>
-  <text x="96" y="48" fill="#30221d" font-family="Georgia, serif" font-size="26" font-weight="600">pika piko</text>
-  <text x="98" y="64" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="7" letter-spacing="3.1">CAFE</text>
-  <text x="38" y="108" fill="#30221d" font-family="Georgia, serif" font-size="30">Menu · Menu</text>
+  <rect x="964" y="13" width="132" height="132" rx="12" fill="#fffaf3" stroke="#ded4c6"/>
+  <image x="36" y="20" width="72" height="80" href="${logoHref}" xlink:href="${logoHref}" preserveAspectRatio="none" clip-path="url(#pika-piko-logo-crop)"/>
+  <text x="126" y="48" fill="#30221d" font-family="Georgia, serif" font-size="26" font-weight="600">pika piko</text>
+  <text x="128" y="64" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="7" letter-spacing="3.1">CAFE</text>
+  <hr>
+  <text x="38" y="108" fill="#30221d" font-family="Georgia, serif" font-size="30">Menu Kami · Our Menu</text>
   <text x="40" y="132" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Coffee, food &amp; drinks · Kopi, makanan &amp; minuman</text>
-  <image x="970" y="16" width="124" height="124" href="${qrData}" xlink:href="${qrData}" preserveAspectRatio="xMidYMid meet"/>
-  <text x="1032" y="151" fill="#30221d" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="700" letter-spacing=".5" text-anchor="middle">PINDAI · SCAN</text>
+  <image x="970" y="19" width="120" height="120" href="${qrData}" xlink:href="${qrData}" preserveAspectRatio="xMidYMid meet"/>
+  <text x="1030" y="155" fill="#30221d" font-family="Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" letter-spacing=".5" text-anchor="middle">SCAN MENU · PINDAI MENU</text>
   <path d="M36 158h1051" stroke="#cdbca9" stroke-width="1"/>
   ${posterParts.join("\n  ")}
   <path d="M36 764h1051" stroke="#cdbca9" stroke-width="1"/>

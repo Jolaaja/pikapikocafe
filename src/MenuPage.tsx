@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import menuData from "../menu-data.json";
+import cafeEspressoBar from "../assets/cafe-espresso-bar.webp";
 import pikaPikoLogo from "../assets/pika-piko-logo.webp";
 import { cafeInfo } from "./cafe-info";
 
@@ -175,6 +176,9 @@ export default function MenuPage() {
       <main className="digital-menu-main" id="menu-content">
         <div className="digital-menu-shell">
           <section className="digital-menu-intro" aria-labelledby="menu-page-title">
+            <figure className="digital-menu-intro-image" aria-hidden="true">
+              <img src={cafeEspressoBar} alt="" fetchPriority="high" />
+            </figure>
             <p className="digital-menu-eyebrow">{text.eyebrow}</p>
             <h1 id="menu-page-title">{text.title}</h1>
             <p className="digital-menu-description">{text.subtitle}</p>

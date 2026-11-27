@@ -2,6 +2,7 @@
   "name": "pika-piko-cafe",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-menu-poster.mjs",
     "dev": "concurrently -k -n css,vite \"npm:watch:css\" \"vite\"",
     "watch:css": "tailwindcss -i ./tailwind.input.css -o ./tailwind.css --watch",
     "build:css": "tailwindcss -i ./tailwind.input.css -o ./tailwind.css --minify",

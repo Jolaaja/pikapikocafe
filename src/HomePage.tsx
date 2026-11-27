@@ -188,38 +188,45 @@ export default function HomePage() {
 
       <main id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
-          <figure className="hero-media" aria-hidden="true">
-            <picture><source media="(max-width: 700px)" srcSet={cafeEspressoBar} /><img src={cafeServiceCounter} alt="" fetchPriority="high" /></picture>
-          </figure>
           <div className="hero-content">
             <p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /><span>{t("hero.eyebrow")}</span></p>
             <h1 id="hero-title"><span>{t("hero.titleA")}</span><br /><em>{t("hero.titleB")}</em></h1>
             <p className="hero-intro">{t("hero.intro")}</p>
             <div className="hero-actions flex items-center">
               <a className="button button-light" href="#menu"><span>{t("hero.menu")}</span> <span aria-hidden="true">↗</span></a>
-              <a className="hero-secondary" href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer"><span>{t("hero.directions")}</span> <span aria-hidden="true">↗</span></a>
+              <a className="hero-secondary" href="#story"><span>{t("hero.story")}</span> <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <p className="hero-caption"><span>01 — 03</span> <span>{t("hero.caption")}</span></p>
-          <a className="scroll-cue" href="#menu" aria-label={t("hero.scrollLabel")}><span /><span>{t("hero.scroll")}</span></a>
+          <figure className="hero-visual">
+            <img src="/menu-items/cutouts/coffee-latte-art.webp" alt={t("images.coffeeConcept")} fetchPriority="high" decoding="async" />
+            <figcaption>{t("hero.coffeeCaption")}</figcaption>
+          </figure>
         </section>
 
         <section className="menu-section section-wrap" id="menu" aria-labelledby="menu-title">
           <div className="section-heading" data-reveal>
-            <div><p className="eyebrow">{t("menu.eyebrow")}</p><h2 id="menu-title"><span>{t("menu.titleA")}</span><br /><em>{t("menu.titleB")}</em></h2></div>
+            <div><p className="eyebrow">{t("menu.eyebrow")}</p><h2 id="menu-title"><span>{t("menu.titleA")}</span> <em>{t("menu.titleB")}</em></h2></div>
             <p className="section-description">{t("menu.intro")}</p>
           </div>
+          <nav className="menu-quick-links" aria-label={t("menu.quickLinks")}>
+            <a href="/menu.html">{t("menu.allLabel")}</a>
+            <a href="/menu.html#menu-coffee">{t("menu.coffeeLabelShort")}</a>
+            <a href="/menu.html#menu-mocktail">{t("menu.drinksLabelShort")}</a>
+            <a href="/menu.html#menu-main-course">{t("menu.foodLabelShort")}</a>
+          </nav>
           <div className="menu-showcase" role="group" aria-label={t("menu.showcaseLabel")}>
             <figure className="menu-showcase-item menu-showcase-coffee" data-reveal>
-              <img src="/menu-items/coffee-latte-art.webp" alt={t("images.coffeeConcept")} loading="lazy" decoding="async" />
-              <figcaption><span className="menu-showcase-kicker">{t("menu.coffeeConceptKicker")}</span><span className="menu-showcase-title">{t("menu.coffeeConceptTitle")}</span></figcaption>
+              <img src="/menu-items/cutouts/coffee-latte-art.webp" alt={t("images.coffeeConcept")} loading="lazy" decoding="async" />
+              <figcaption>
+                <span className="menu-showcase-kicker">{t("menu.coffeeConceptKicker")}</span>
+                <span className="menu-showcase-title">{t("menu.coffeeConceptTitle")}</span>
+              </figcaption>
             </figure>
-            <figure className="menu-showcase-item menu-showcase-pastry" data-reveal data-reveal-delay="120">
-              <img src="/menu-items/steak-burger.webp" alt={t("images.pastryConcept")} loading="lazy" decoding="async" />
-              <figcaption><span className="menu-showcase-kicker">{t("menu.pastryConceptKicker")}</span><span className="menu-showcase-title">{t("menu.pastryConceptTitle")}</span></figcaption>
+            <figure className="menu-showcase-item menu-showcase-food" data-reveal data-reveal-delay="120">
+              <img src="/menu-items/cutouts/steak-burger.webp" alt={t("images.foodConcept")} loading="lazy" decoding="async" />
+              <figcaption><span className="menu-showcase-kicker">{t("menu.foodConceptKicker")}</span><span className="menu-showcase-title">{t("menu.foodConceptTitle")}</span></figcaption>
             </figure>
           </div>
-          <p className="menu-demo-note" role="note"><span className="demo-dot" aria-hidden="true" /><span>{t("menu.demo")}</span></p>
           <div className="menu-grid grid grid-cols-3">
             {menuCards.map((card, index) => (
               <article className={`menu-card${index === 1 ? " menu-card-featured" : ""}`} data-reveal data-reveal-delay={index * 120} key={index}>
