@@ -195,7 +195,7 @@ export const copy: HomeCopy = {
     "visit.hours": "OPENING HOURS",
     "visit.daily": "Open daily",
     "visit.hoursValue": "09.00–22.00",
-    "visit.contact": "CALL OR WHATSAPP",
+    "visit.contact": "GET IN TOUCH",
     "visit.whatsapp": "Chat on WhatsApp",
     "visit.amenities": "AT THE CAFE",
     "visit.parking": "Parking",

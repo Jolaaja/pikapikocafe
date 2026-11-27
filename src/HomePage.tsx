@@ -296,19 +296,21 @@ export default function HomePage() {
               <p>{t("visit.hoursValue")}</p>
             </article>
             <article className="visit-card visit-card-contact" data-reveal>
-              <div>
-                <span className="visit-label">{t("visit.contact")}</span>
-                <h3><a href={cafeInfo.phoneUrl}>{cafeInfo.phone}</a></h3>
-              </div>
-              <div className="visit-contact-links">
+              <div className="visit-contact-primary">
+                <div>
+                  <span className="visit-label">{t("visit.contact")}</span>
+                  <h3><a href={cafeInfo.phoneUrl}>{cafeInfo.phone}</a></h3>
+                </div>
                 <a className="visit-whatsapp-link" href={cafeInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
                   {t("visit.whatsapp")} <span aria-hidden="true">↗</span>
                 </a>
+              </div>
+              <div className="visit-social-links">
                 <a href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer">
-                  Instagram {cafeInfo.instagramHandle} <span aria-hidden="true">↗</span>
+                  <span>Instagram</span><span className="visit-social-handle">{cafeInfo.instagramHandle}</span><span aria-hidden="true">↗</span>
                 </a>
                 <a href={cafeInfo.tiktokUrl} target="_blank" rel="noopener noreferrer">
-                  TikTok {cafeInfo.tiktokHandle} <span aria-hidden="true">↗</span>
+                  <span>TikTok</span><span className="visit-social-handle">{cafeInfo.tiktokHandle}</span><span aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>

@@ -1209,16 +1209,63 @@ h2 {
   line-height: inherit;
 }
 
-.visit-contact-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 17px;
+.visit-card-contact {
+  display: block;
 }
 
-.visit-contact-links .visit-whatsapp-link {
-  color: var(--caramel-text);
+.visit-contact-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.visit-contact-primary > div {
+  min-width: 0;
+}
+
+.visit-card h3 a {
+  white-space: nowrap;
+}
+
+.visit-contact-primary .visit-whatsapp-link {
+  min-height: 44px;
+  padding: 9px 13px;
+  flex: 0 0 auto;
+  background: var(--espresso);
+  color: var(--paper);
   font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.visit-contact-primary .visit-whatsapp-link:hover {
+  background: var(--espresso-light);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+.visit-contact-primary .visit-whatsapp-link > span[aria-hidden="true"] {
+  color: var(--caramel-light);
+}
+
+.visit-social-links {
+  margin-top: 12px;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.visit-social-links a {
+  min-height: 34px;
+  padding: 5px 0;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.visit-social-handle {
+  color: #897a6d;
 }
 
 .visit-amenities {
@@ -1231,10 +1278,20 @@ h2 {
 }
 
 .visit-amenities li {
-  padding: 6px 10px;
-  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--espresso-light);
   font-size: 13px;
+}
+
+.visit-amenities li::before {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--caramel);
+  content: "";
 }
 
 .last-call {
@@ -1888,8 +1945,14 @@ html.motion-ready [data-reveal].is-visible {
     align-self: flex-start;
   }
 
-  .visit-contact-links {
-    gap: 0 12px;
+  .visit-contact-primary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .visit-social-links {
+    gap: 0 14px;
   }
 
   .story-section {
