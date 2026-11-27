@@ -122,13 +122,13 @@ function renderCategory(category, x, y, width, index) {
 
 const categoryById = new Map(menuData.categories.map((category) => [category.id, category]));
 const posterColumns = [
-  ["coffee", "milky"],
-  ["food", "tea"],
-  ["mocktail", "herbal"]
+  ["coffee", "tea"],
+  ["bowls", "mocktail", "light-meal", "main-course"],
+  ["snacks", "milky", "herbal"]
 ];
-const columnX = [36, 402, 768];
+const columnX = [36, 392, 748];
 const columnWidth = 340;
-const columnGap = 11;
+const columnGap = 10;
 const posterParts = [];
 
 for (let columnIndex = 0; columnIndex < posterColumns.length; columnIndex += 1) {
@@ -144,7 +144,7 @@ for (let columnIndex = 0; columnIndex < posterColumns.length; columnIndex += 1) 
       columnX[columnIndex],
       y,
       columnWidth,
-      columnIndex * 2 + categoryIndex + 1
+      menuData.categories.findIndex((entry) => entry.id === categoryId) + 1
     );
     posterParts.push(rendered.markup);
     y += rendered.height + columnGap;

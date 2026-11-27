@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { copy } from "./home-copy";
 import cafeInterior from "../assets/cafe-interior.webp";
-import coffeeConcept from "../assets/coffee-concept.svg";
 import nightTerrace from "../assets/night-terrace.webp";
-import pastryConcept from "../assets/pastry-concept.svg";
 import pikaPikoMark from "../assets/pika-piko-mark.svg";
 import sunlitInterior from "../assets/sunlit-interior.webp";
 import terraceSeating from "../assets/terrace-seating.webp";
@@ -13,7 +11,7 @@ import menuData from "../menu-data.json";
 const menuCardDefinitions = [
   {
     categoryId: "coffee",
-    itemNames: ["Cappuccino Kako", "Cafe Latte", "Kopi Gula Aren"],
+    itemNames: ["Cappuccino", "Cafe Latte", "Kopi Gula Aren"],
     labelKey: "menu.coffeeLabel",
     titleKey: "menu.coffeeTitle",
     listKey: "menu.coffeeList",
@@ -28,8 +26,8 @@ const menuCardDefinitions = [
     linkKey: "menu.drinkLink"
   },
   {
-    categoryId: "food",
-    itemNames: ["Steak Burger", "Nasi Campur Bali", "Nasi Goreng Pikako"],
+    categoryId: "main-course",
+    itemNames: ["Steak Burger", "Nasi Campur Bali", "Nasi Goreng"],
     labelKey: "menu.foodLabel",
     titleKey: "menu.foodTitle",
     listKey: "menu.foodList",
@@ -214,12 +212,12 @@ export default function HomePage() {
           </div>
           <div className="menu-showcase" role="group" aria-label={t("menu.showcaseLabel")}>
             <figure className="menu-showcase-item menu-showcase-coffee" data-reveal>
-              <img src={coffeeConcept} alt={t("images.coffeeConcept")} loading="lazy" decoding="async" />
-              <figcaption><span className="menu-showcase-kicker">{t("menu.coffeeConceptKicker")}</span><span className="menu-showcase-title">{t("menu.coffeeConceptTitle")}</span><span className="menu-concept-note">{t("menu.conceptNote")}</span></figcaption>
+              <img src="/menu-items/coffee-latte-art.webp" alt={t("images.coffeeConcept")} loading="lazy" decoding="async" />
+              <figcaption><span className="menu-showcase-kicker">{t("menu.coffeeConceptKicker")}</span><span className="menu-showcase-title">{t("menu.coffeeConceptTitle")}</span></figcaption>
             </figure>
             <figure className="menu-showcase-item menu-showcase-pastry" data-reveal data-reveal-delay="120">
-              <img src={pastryConcept} alt={t("images.pastryConcept")} loading="lazy" decoding="async" />
-              <figcaption><span className="menu-showcase-kicker">{t("menu.pastryConceptKicker")}</span><span className="menu-showcase-title">{t("menu.pastryConceptTitle")}</span><span className="menu-concept-note">{t("menu.conceptNote")}</span></figcaption>
+              <img src="/menu-items/steak-burger.webp" alt={t("images.pastryConcept")} loading="lazy" decoding="async" />
+              <figcaption><span className="menu-showcase-kicker">{t("menu.pastryConceptKicker")}</span><span className="menu-showcase-title">{t("menu.pastryConceptTitle")}</span></figcaption>
             </figure>
           </div>
           <p className="menu-demo-note" role="note"><span className="demo-dot" aria-hidden="true" /><span>{t("menu.demo")}</span></p>

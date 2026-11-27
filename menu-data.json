@@ -1,157 +1,300 @@
 {
   "categories": [
     {
-      "id": "coffee",
-      "title": {
-        "id": "Kopi",
-        "en": "Coffee"
-      },
+      "id": "main-course",
+      "title": { "id": "Main Course", "en": "Main Course" },
       "description": {
-        "id": "Pilihan kopi, tersedia sesuai keterangan panas atau dingin.",
-        "en": "Coffee favorites, served hot or cold as noted."
+        "id": "Hidangan utama khas Pika Piko, disajikan dengan bahan segar.",
+        "en": "Pika Piko favorites, prepared with fresh ingredients."
       },
       "items": [
-        { "name": "Cappuccino Kako", "price": 23000, "temperatures": ["cold", "hot"] },
-        { "name": "Cafe Latte", "price": 25000, "temperatures": ["cold", "hot"] },
+        {
+          "name": "Steak Burger",
+          "price": 35000,
+          "image": "/menu-items/steak-burger.webp",
+          "note": {
+            "id": "Toast lembut dengan daging steak yang juicy dan gurih, disajikan dengan fries dan salad.",
+            "en": "Soft toast with juicy, savory steak, served with fries and salad."
+          }
+        },
+        {
+          "name": "Nasi Campur Bali",
+          "price": 30000,
+          "image": "/menu-items/nasi-campur-bali.webp",
+          "note": {
+            "id": "Nasi dengan ayam suwir bumbu Bali, sate lilit, lawar, kacang goreng, dan sambal mbe khas Pikako.",
+            "en": "Rice with Balinese shredded chicken, sate lilit, lawar, fried peanuts, and Pikako's sambal mbe."
+          }
+        },
+        {
+          "name": "Nasi Goreng",
+          "price": 25000,
+          "image": "/menu-items/nasi-goreng-pikako.webp",
+          "note": {
+            "id": "Nasi goreng dengan racikan bumbu khas Pikako yang gurih dan menggugah selera.",
+            "en": "Fried rice with Pikako's signature savory, appetizing seasoning."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowls",
+      "title": { "id": "Noodles / Rice Bowl", "en": "Noodles / Rice Bowl" },
+      "description": {
+        "id": "Pilihan nasi atau mi dengan topping favorit.",
+        "en": "Choose rice or noodles with your favorite topping."
+      },
+      "items": [
+        {
+          "name": "Beef Teriyaki",
+          "price": 25000,
+          "image": "/menu-items/rice-noodles-beef-teriyaki.webp",
+          "note": {
+            "id": "Pilihan nasi atau mi dengan potongan daging sapi bersaus teriyaki.",
+            "en": "Rice or noodles served with sliced beef coated in teriyaki sauce."
+          }
+        },
+        {
+          "name": "Salty Egg",
+          "price": 25000,
+          "image": "/menu-items/rice-noodles-salty-egg.webp",
+          "note": {
+            "id": "Pilihan nasi atau mi dengan ayam dan saus salted egg yang creamy dan gurih.",
+            "en": "Rice or noodles with chicken and a creamy, savory salted-egg sauce."
+          }
+        },
+        {
+          "name": "Chicken Katsu",
+          "price": 25000,
+          "image": "/menu-items/rice-noodles-chicken-katsu.webp",
+          "note": {
+            "id": "Pilihan nasi atau mi dengan chicken katsu renyah dan saus khas Pikako.",
+            "en": "Rice or noodles with crispy chicken katsu and Pikako's signature sauce."
+          }
+        }
+      ]
+    },
+    {
+      "id": "snacks",
+      "title": { "id": "Snack", "en": "Snacks" },
+      "description": {
+        "id": "Camilan untuk menemani obrolan dan waktu santai.",
+        "en": "Snacks to enjoy while catching up or taking a break."
+      },
+      "items": [
+        {
+          "name": "Risoles",
+          "price": 18000,
+          "image": "/menu-items/risoles.webp",
+          "note": {
+            "id": "Aneka risoles berkulit lembut dengan variasi isian dan saus.",
+            "en": "A selection of soft-skinned risoles with assorted fillings and dipping sauce."
+          }
+        },
+        {
+          "name": "Cireng Rujak",
+          "price": 18000,
+          "image": "/menu-items/cireng-rujak.webp",
+          "note": {
+            "id": "Cireng kenyal dan renyah dengan bumbu rujak manis, asam, dan pedas.",
+            "en": "Chewy, crispy cireng served with sweet, tangy, and spicy rujak sauce."
+          }
+        },
+        {
+          "name": "Dimsum",
+          "price": 18000,
+          "image": "/menu-items/dimsum.webp",
+          "note": {
+            "id": "Dimsum kukus dengan rasa bervariasi dan saus cocolan asam-pedas manis.",
+            "en": "A selection of steamed dimsum with sweet, tangy, and spicy dipping sauce."
+          }
+        }
+      ]
+    },
+    {
+      "id": "light-meal",
+      "title": { "id": "Light Meal", "en": "Light Meals" },
+      "description": {
+        "id": "Pilihan sajian ringan dan makanan hangat.",
+        "en": "Light bites and comforting warm dishes."
+      },
+      "items": [
+        {
+          "name": "Indomie Series",
+          "price": 22000,
+          "image": "/menu-items/indomie-series.webp",
+          "note": {
+            "id": "Pilih rebus, goreng, atau nyemek. Dilengkapi telur, bakso, sayuran, dan sambal khas Pikako.",
+            "en": "Choose soup, fried, or nyemek style. Served with egg, meatballs, vegetables, and Pikako's signature sambal."
+          }
+        },
+        {
+          "name": "Baso Tahu",
+          "price": 20000,
+          "image": "/menu-items/baso-tahu.webp",
+          "note": {
+            "id": "Perpaduan baso dan tahu dengan bumbu kacang khas Pikako.",
+            "en": "Meatballs and tofu served with Pikako's signature peanut sauce."
+          }
+        },
+        {
+          "name": "Cuanki Kako",
+          "price": 20000,
+          "image": "/menu-items/cuanki-kako.webp",
+          "note": {
+            "id": "Kuah gurih hangat dengan aneka isian cuanki.",
+            "en": "A savory, warming broth with assorted cuanki toppings."
+          }
+        },
+        {
+          "name": "Empek-empek Kako",
+          "price": 25000,
+          "image": "/menu-items/empek-kako.webp",
+          "note": {
+            "id": "Camilan khas Palembang bertekstur kenyal dan gurih, disajikan dengan kuah cuko.",
+            "en": "A chewy, savory Palembang specialty served with tangy, sweet, and spicy cuko."
+          }
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "title": { "id": "Coffee Series", "en": "Coffee Series" },
+      "description": {
+        "id": "Pilihan Classic Coffee dan racikan Pikako Series.",
+        "en": "Classic Coffee favorites and Pikako Series creations."
+      },
+      "images": [
+        "/menu-items/coffee-iced.webp",
+        "/menu-items/coffee-green.webp",
+        "/menu-items/coffee-layered.webp",
+        "/menu-items/coffee-milky.webp",
+        "/menu-items/coffee-latte-art.webp"
+      ],
+      "items": [
         { "name": "Espresso", "price": 23000, "temperatures": ["hot"] },
         { "name": "Americano", "price": 23000, "temperatures": ["cold", "hot"] },
+        { "name": "Cappuccino", "price": 23000, "temperatures": ["cold", "hot"] },
+        { "name": "Cafe Latte", "price": 25000, "temperatures": ["cold", "hot"] },
         { "name": "Kopi Gula Aren", "price": 25000, "temperatures": ["cold"] },
-        { "name": "Kopi Rempah Latte", "price": 25000, "temperatures": ["cold", "hot"] },
-        { "name": "Hot Macchiato", "price": 23000, "temperatures": ["hot"] },
-        { "name": "Mochaccino", "price": 25000, "temperatures": ["cold", "hot"] },
-        { "name": "Mont Blanc Pikako", "price": 27000, "temperatures": ["cold"] },
         { "name": "Coffee Flute", "price": 27000, "temperatures": ["cold"] },
+        { "name": "Mochaccino", "price": 25000, "temperatures": ["cold", "hot"] },
+        { "name": "Hot Macchiato", "price": 23000, "temperatures": ["hot"] },
+        { "name": "Mont Blanc Pikako", "price": 25000, "temperatures": ["cold"] },
+        { "name": "Kopi Rempah Latte", "price": 25000, "temperatures": ["cold", "hot"] },
         { "name": "Butterscotch Pikako", "price": 29000, "temperatures": ["cold"] },
         { "name": "Mango Cafe Latte", "price": 27000, "temperatures": ["cold"] },
         { "name": "Kyo Cha Latte", "price": 27000, "temperatures": ["cold"] }
       ]
     },
     {
-      "id": "food",
-      "title": {
-        "id": "Makanan",
-        "en": "Food"
-      },
-      "description": {
-        "id": "Pilihan makanan dan sajian spesial yang berganti setiap hari.",
-        "en": "Cafe favorites and daily-changing specials."
-      },
-      "notes": [
-        {
-          "id": "Noodles Bowl tersedia dengan pilihan topping Beef Teriyaki, Chicken Katsu, atau Salted Egg.",
-          "en": "Noodles Bowl comes with a choice of Beef Teriyaki, Chicken Katsu, or Salted Egg topping."
-        },
-        {
-          "id": "Menu spesial main course dan snack berbeda setiap hari. Tanyakan pilihan hari ini.",
-          "en": "Main-course and snack specials change daily. Please ask what's available today."
-        }
-      ],
-      "items": [
-        { "name": "Steak Burger", "price": 35000 },
-        { "name": "Nasi Campur Bali", "price": 30000 },
-        { "name": "Rice Bowl Beef Teriyaki", "price": 25000 },
-        { "name": "Rice Bowl Chicken Katsu", "price": 25000 },
-        { "name": "Rice Bowl Salted Egg", "price": 25000 },
-        { "name": "Noodles Bowl", "price": 25000 },
-        { "name": "Nasi Goreng Pikako", "price": 28000 },
-        { "name": "Indomie Rebus Komplit", "price": 22000 },
-        { "name": "Indomie Goreng Komplit", "price": 22000 },
-        { "name": "Indomie Nyemek", "price": 22000 },
-        { "name": "Mix Risoles", "price": 18000 },
-        { "name": "Mix Dimsum", "price": 18000 },
-        { "name": "Cireng Rujak Kako", "price": 18000 },
-        { "name": "Empek-empek Kako", "price": 25000 },
-        { "name": "Baso Tahu Kako", "price": 20000 },
-        { "name": "Cuanki Kako", "price": 20000 }
-      ]
-    },
-    {
-      "id": "mocktail",
-      "title": {
-        "id": "Mocktail",
-        "en": "Mocktails"
-      },
-      "description": {
-        "id": "Racikan minuman dingin tanpa alkohol.",
-        "en": "Refreshing alcohol-free mixed drinks."
-      },
-      "items": [
-        { "name": "Love Triangle", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Strawberry Smoothies", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Caipiroska Coco", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Pink Blush", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Belly Jellygrass", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Pikako Sunrise", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Bulla Coco", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Honey Morri", "price": 23000, "temperatures": ["cold"] }
-      ]
-    },
-    {
-      "id": "milky",
-      "title": {
-        "id": "Minuman Susu Dingin",
-        "en": "Milky Cold Drinks"
-      },
-      "description": {
-        "id": "Pilihan minuman dingin yang creamy.",
-        "en": "A creamy selection of cold drinks."
-      },
-      "items": [
-        { "name": "Ice Matcha Latte", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Es Teh Tarik Latte", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Ice Taro Latte", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Blueberry Creamy Latte", "price": 25000, "temperatures": ["cold"] },
-        { "name": "Strawberry Creamy Latte", "price": 25000, "temperatures": ["cold"] },
-        { "name": "Yakult Orange", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Yakult Strawberry", "price": 23000, "temperatures": ["cold"] },
-        { "name": "Yakult Mango", "price": 23000, "temperatures": ["cold"] }
-      ]
-    },
-    {
       "id": "tea",
-      "title": {
-        "id": "Teh Panas & Dingin",
-        "en": "Hot & Cold Tea"
-      },
+      "title": { "id": "Tea Series", "en": "Tea Series" },
       "description": {
-        "id": "Teh pilihan, tersedia panas atau dingin.",
-        "en": "Tea favorites, available hot or cold."
+        "id": "Teh pilihan yang tersedia panas maupun dingin.",
+        "en": "A selection of teas, available hot or cold."
       },
+      "images": [
+        "/menu-items/tea-iced.webp",
+        "/menu-items/tea-glass.webp",
+        "/menu-items/tea-cup.webp"
+      ],
       "items": [
         { "name": "Teh Tawar", "price": 6000, "temperatures": ["cold", "hot"] },
         { "name": "Teh Manis", "price": 7000, "temperatures": ["cold", "hot"] },
         { "name": "Jasmine Tea", "price": 10000, "temperatures": ["cold", "hot"] },
-        { "name": "Green Tea", "price": 10000, "temperatures": ["cold", "hot"] },
+        { "name": "Ocha", "price": 12000, "temperatures": ["cold", "hot"] },
         { "name": "Mint Tea", "price": 12000, "temperatures": ["cold", "hot"] },
         { "name": "Lemon Tea", "price": 12000, "temperatures": ["cold", "hot"] }
       ]
     },
     {
-      "id": "herbal",
-      "title": {
-        "id": "Teh Artisan & Minuman Herbal",
-        "en": "Artisan Tea & Herbal Drinks"
-      },
+      "id": "mocktail",
+      "title": { "id": "Mocktail", "en": "Mocktails" },
       "description": {
-        "id": "Pilihan artisan tea dan minuman herbal.",
-        "en": "A selection of artisan teas and herbal drinks."
+        "id": "Racikan minuman dingin tanpa alkohol.",
+        "en": "Refreshing alcohol-free mixed drinks."
       },
-      "notes": [
-        {
-          "id": "Semua varian Rp25.000.",
-          "en": "All varieties are Rp25,000."
-        }
+      "images": [
+        "/menu-items/mocktail-pink.webp",
+        "/menu-items/mocktail-citrus.webp"
       ],
       "items": [
-        { "name": "Relaksasi Art Tea", "price": 25000, "temperatures": ["hot"] },
-        { "name": "Woman Healthy Herbal", "price": 25000, "temperatures": ["hot"] },
+        { "name": "Love Triangle", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Pink Blush", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Honey Morri", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Belly Jellygrass", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Pikako Sunrise", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Bulla Coco", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Caprioska Coco", "price": 23000, "temperatures": ["cold"] },
+        {
+          "name": "Cloudy Coco",
+          "price": 23000,
+          "temperatures": ["cold"],
+          "note": {
+            "id": "Pilihan rasa Strawberry, Matcha, atau Blues.",
+            "en": "Choose Strawberry, Matcha, or Blues."
+          }
+        },
+        { "name": "Strawberry Smoothies", "price": 23000, "temperatures": ["cold"] }
+      ]
+    },
+    {
+      "id": "milky",
+      "title": { "id": "Milky Series", "en": "Milky Series" },
+      "description": {
+        "id": "Minuman susu dingin dengan pilihan rasa creamy.",
+        "en": "Creamy, cold milk-based drinks."
+      },
+      "images": [
+        "/menu-items/milk-matcha.webp",
+        "/menu-items/milk-taro.webp"
+      ],
+      "items": [
+        { "name": "Matcha Latte", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Taro Latte", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Choco Latte", "price": 23000, "temperatures": ["cold"] },
+        { "name": "Teh Tarik", "price": 23000, "temperatures": ["cold"] },
+        {
+          "name": "Strawberry / Blueberry Creamy Latte",
+          "price": 25000,
+          "temperatures": ["cold"],
+          "note": {
+            "id": "Tersedia rasa strawberry atau blueberry.",
+            "en": "Available in strawberry or blueberry."
+          }
+        },
+        {
+          "name": "Yakult Series",
+          "price": 25000,
+          "temperatures": ["cold"],
+          "note": {
+            "id": "Pilihan rasa orange, mango, atau strawberry.",
+            "en": "Choose orange, mango, or strawberry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "herbal",
+      "title": { "id": "Artisan Tea & Herbal Drink", "en": "Artisan Tea & Herbal Drinks" },
+      "description": {
+        "id": "Racikan artisan tea dan minuman herbal.",
+        "en": "Artisan tea and herbal drink selections."
+      },
+      "images": ["/menu-items/herbal-tea.webp"],
+      "notes": [
+        { "id": "Semua varian Rp25.000.", "en": "All varieties are Rp25,000." }
+      ],
+      "items": [
+        { "name": "Relaxasi Art Tea", "price": 25000, "temperatures": ["hot"] },
+        { "name": "Man / Woman Herbal", "price": 25000, "temperatures": ["hot"] },
+        { "name": "Vigor Man Herbal", "price": 25000, "temperatures": ["hot"] },
         { "name": "Beauty Glow Skin Herbal Tea", "price": 25000, "temperatures": ["hot"] },
         { "name": "Intimate Woman Herbal", "price": 25000, "temperatures": ["hot"] },
-        { "name": "Man Healthy Herbal", "price": 25000, "temperatures": ["hot"] },
-        { "name": "Vigor Man Herbal", "price": 25000, "temperatures": ["hot"] },
         { "name": "Kunir Asam", "price": 25000, "temperatures": ["cold", "hot"] },
         { "name": "Beras Kencur", "price": 25000, "temperatures": ["cold", "hot"] },
-        { "name": "Anti Angin Herbal", "price": 25000, "temperatures": ["hot"] }
+        { "name": "Anti Angin", "price": 25000, "temperatures": ["hot"] }
       ]
     }
   ]

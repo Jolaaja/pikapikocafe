@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import menuData from "../menu-data.json";
-import coffeeConcept from "../assets/coffee-concept.svg";
 import pikaPikoMark from "../assets/pika-piko-mark.svg";
-import pastryConcept from "../assets/pastry-concept.svg";
 
 type Language = "id" | "en";
 type Temperature = "cold" | "hot";
 type MenuItem = {
   name: string;
   price: number;
+  image?: string;
   temperatures?: Temperature[];
   note?: Record<Language, string>;
 };
@@ -17,6 +16,7 @@ type MenuCategory = {
   id: string;
   title: Record<Language, string>;
   description: Record<Language, string>;
+  images?: string[];
   notes?: MenuNote[];
   items: MenuItem[];
 };
@@ -39,13 +39,8 @@ const copy = {
     subtitle: "Temukan kopi, makanan, dan minuman untuk menemani jeda.",
     posterLink: "Unduh poster menu A4",
     posterHint: "Poster bilingual · A4 landscape",
-    galleryLabel: "Ilustrasi konsep minuman dan makanan",
-    drinkImageAlt: "Ilustrasi konsep minuman kopi, bukan foto produk asli",
-    foodImageAlt: "Ilustrasi konsep pastry, bukan foto produk asli",
-    conceptTag: "VISUAL KONSEP",
-    drinkPhotoTitle: "Kopi racikan",
-    foodPhotoTitle: "Sajian pendamping",
-    photoNote: "Foto produk asli menyusul",
+    categoryPhotos: "Foto pilihan dari menu {category}",
+    productPhotoAlt: "Foto menu {product}",
     searchLabel: "Cari di menu",
     searchPlaceholder: "Contoh: kopi gula aren, matcha, atau nasi",
     searchResults: "{count} menu ditemukan",
@@ -76,13 +71,8 @@ const copy = {
     subtitle: "Find coffee, food, and drinks to make your pause a little better.",
     posterLink: "Download A4 menu poster",
     posterHint: "Bilingual poster · A4 landscape",
-    galleryLabel: "Drink and food concept illustrations",
-    drinkImageAlt: "Coffee concept illustration, not an actual product photo",
-    foodImageAlt: "Pastry concept illustration, not an actual product photo",
-    conceptTag: "CONCEPT VISUAL",
-    drinkPhotoTitle: "Coffee, thoughtfully made",
-    foodPhotoTitle: "Something on the side",
-    photoNote: "Product photos coming soon",
+    categoryPhotos: "Selected photos from the {category} menu",
+    productPhotoAlt: "Menu photo: {product}",
     searchLabel: "Search the menu",
     searchPlaceholder: "Try palm sugar coffee, matcha, or rice",
     searchResults: "{count} menu items found",
@@ -187,22 +177,6 @@ export default function MenuPage() {
               <span className="poster-format">{text.posterHint}</span>
             </div>
           </section>
-          <section className="menu-dummy-gallery" aria-label={text.galleryLabel}>
-            <figure className="menu-dummy-card">
-              <div className="menu-dummy-image">
-                <img src={coffeeConcept} alt={text.drinkImageAlt} />
-                <span className="menu-dummy-tag">{text.conceptTag}</span>
-              </div>
-              <figcaption><strong>{text.drinkPhotoTitle}</strong><span>{text.photoNote}</span></figcaption>
-            </figure>
-            <figure className="menu-dummy-card">
-              <div className="menu-dummy-image">
-                <img src={pastryConcept} alt={text.foodImageAlt} />
-                <span className="menu-dummy-tag">{text.conceptTag}</span>
-              </div>
-              <figcaption><strong>{text.foodPhotoTitle}</strong><span>{text.photoNote}</span></figcaption>
-            </figure>
-          </section>
           <div className="digital-menu-search">
             <label htmlFor="menu-search">{text.searchLabel}</label>
             <input
@@ -232,9 +206,29 @@ export default function MenuPage() {
                   <h2 className="digital-menu-category-title">{category.title[language]}</h2>
                   <p className="digital-menu-category-description">{category.description[language]}</p>
                 </div>
+                {category.images && category.images.length > 0 && (
+                  <div
+                    className="digital-menu-category-gallery"
+                    role="group"
+                    aria-label={text.categoryPhotos.replace("{category}", category.title[language])}
+                  >
+                    {category.images.map((image) => (
+                      <img src={image} alt="" loading="lazy" decoding="async" key={image} />
+                    ))}
+                  </div>
+                )}
                 <ul className="digital-menu-item-list">
                   {category.items.map((item) => (
-                    <li className="digital-menu-item" key={item.name}>
+                    <li className={`digital-menu-item${item.image ? " has-image" : ""}`} key={item.name}>
+                      {item.image && (
+                        <img
+                          className="digital-menu-item-image"
+                          src={item.image}
+                          alt={text.productPhotoAlt.replace("{product}", item.name)}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
                       <div className="digital-menu-item-details">
                         <h3 className="digital-menu-item-name">{item.name}</h3>
                         {item.note && <p className="digital-menu-item-note">{item.note[language]}</p>}
