@@ -298,7 +298,7 @@ export default function HomePage() {
             <article className="visit-card visit-card-contact" data-reveal>
               <div className="visit-contact-intro">
                 <span className="visit-label">{t("visit.contact")}</span>
-                <h3>{t("visit.contactTitle")}</h3>
+                <h3><span>{t("visit.contactTitleA")}</span><em>{t("visit.contactTitleB")}</em></h3>
                 <p>{t("visit.contactDescription")}</p>
               </div>
               <div className="visit-contact-actions">
@@ -317,7 +317,11 @@ export default function HomePage() {
                 </a>
               </div>
               <div className="visit-social-links">
-                <a href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${cafeInfo.instagramHandle}`}>
+                <div className="visit-social-heading">
+                  <span>FOLLOW ALONG</span>
+                  <span aria-hidden="true" />
+                </div>
+                <a className="visit-social-instagram" href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${cafeInfo.instagramHandle}`}>
                   <span className="visit-social-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
                       <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.6" />
@@ -331,7 +335,7 @@ export default function HomePage() {
                   </span>
                   <span className="visit-social-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href={cafeInfo.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label={`TikTok ${cafeInfo.tiktokHandle}`}>
+                <a className="visit-social-tiktok" href={cafeInfo.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label={`TikTok ${cafeInfo.tiktokHandle}`}>
                   <span className="visit-social-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
                       <path d="M14 4v10.2a3.3 3.3 0 1 1-3-3.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
