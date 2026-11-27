@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import menuData from "../menu-data.json";
-import pikaPikoMark from "../assets/pika-piko-mark.svg";
+import pikaPikoLogo from "../assets/pika-piko-logo.webp";
 
 type Language = "id" | "en";
 type Temperature = "cold" | "hot";
@@ -155,7 +155,7 @@ export default function MenuPage() {
       <a className="menu-skip-link" href="#menu-content">{text.skip}</a>
       <header className="digital-menu-header">
         <a className="digital-menu-brand" href="/" aria-label={text.home}>
-          <img className="digital-menu-mark" src={pikaPikoMark} alt="" />
+          <img className="digital-menu-mark" src={pikaPikoLogo} alt="" />
           <span className="digital-menu-wordmark"><strong>pika piko</strong><small>CAFE</small></span>
         </a>
         <div className="digital-menu-controls">

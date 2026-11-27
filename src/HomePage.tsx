@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { copy } from "./home-copy";
 import cafeInterior from "../assets/cafe-interior.webp";
 import nightTerrace from "../assets/night-terrace.webp";
-import pikaPikoMark from "../assets/pika-piko-mark.svg";
+import pikaPikoLogo from "../assets/pika-piko-logo.webp";
 import sunlitInterior from "../assets/sunlit-interior.webp";
 import terraceSeating from "../assets/terrace-seating.webp";
 import terraceSunset from "../assets/terrace-sunset.webp";
@@ -81,7 +81,7 @@ function IntroOverlay({ onFinish }: { onFinish: () => void }) {
         <img src={cafeInterior} alt="" fetchPriority="high" />
       </picture>
       <div className="site-intro-content">
-        <img className="site-intro-logo" src={pikaPikoMark} alt="" />
+        <img className="site-intro-logo" src={pikaPikoLogo} alt="" />
         <span className="site-intro-name">pika piko</span>
         <span className="site-intro-caption">CAFE</span>
         <span className="site-intro-rule" />
@@ -168,7 +168,7 @@ export default function HomePage() {
       </div>
       <header className="site-header flex items-center justify-between">
         <a className="brand-lockup" href="#home" aria-label={t("brand.home")}>
-          <img className="brand-mark" src={pikaPikoMark} alt="" />
+          <img className="brand-mark" src={pikaPikoLogo} alt="" />
           <span className="wordmark"><span className="wordmark-name">pika piko</span><span className="wordmark-caption">CAFE</span></span>
         </a>
         <nav className="site-nav flex items-center" aria-label={t("nav.label")}>
@@ -294,7 +294,7 @@ export default function HomePage() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand-lockup" href="#home" aria-label={t("brand.top")}><img className="brand-mark brand-mark-footer" src={pikaPikoMark} alt="" /><span className="wordmark wordmark-footer"><span className="wordmark-name">pika piko</span><span className="wordmark-caption">CAFE</span></span></a>
+        <a className="brand-lockup" href="#home" aria-label={t("brand.top")}><img className="brand-mark brand-mark-footer" src={pikaPikoLogo} alt="" /><span className="wordmark wordmark-footer"><span className="wordmark-name">pika piko</span><span className="wordmark-caption">CAFE</span></span></a>
         <p className="footer-note">{t("footer.note")}</p>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Pika Piko Cafe</span><a href="#home">{t("footer.top")}</a></div>
       </footer>

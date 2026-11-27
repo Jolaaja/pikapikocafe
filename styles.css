@@ -242,8 +242,8 @@ h2 em {
 }
 
 .brand-mark {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   flex: 0 0 auto;
   border: 1px solid rgba(73, 51, 40, 0.17);
   border-radius: 50%;
@@ -1254,8 +1254,8 @@ h2 {
 }
 
 .brand-mark-footer {
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   border-color: var(--cream);
   background: var(--cream);
   color: var(--espresso);
@@ -1539,8 +1539,8 @@ html.motion-ready [data-reveal].is-visible {
   }
 
   .brand-mark {
-    width: 39px;
-    height: 39px;
+    width: 42px;
+    height: 42px;
   }
 
   .wordmark-name {
