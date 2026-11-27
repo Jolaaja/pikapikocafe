@@ -296,21 +296,53 @@ export default function HomePage() {
               <p>{t("visit.hoursValue")}</p>
             </article>
             <article className="visit-card visit-card-contact" data-reveal>
-              <div className="visit-contact-primary">
-                <div>
-                  <span className="visit-label">{t("visit.contact")}</span>
-                  <h3><a href={cafeInfo.phoneUrl}>{cafeInfo.phone}</a></h3>
-                </div>
-                <a className="visit-whatsapp-link" href={cafeInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  {t("visit.whatsapp")} <span aria-hidden="true">↗</span>
+              <div className="visit-contact-intro">
+                <span className="visit-label">{t("visit.contact")}</span>
+                <h3>{t("visit.contactTitle")}</h3>
+                <p>{t("visit.contactDescription")}</p>
+              </div>
+              <div className="visit-contact-actions">
+                <a className="visit-contact-action visit-whatsapp-link" href={cafeInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <span className="visit-contact-icon visit-whatsapp-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                      <path d="M8.5 9c.4-.5.7-.5 1-.2l1 1.3c.2.3.2.6-.1.9l-.6.7c.7 1.3 1.7 2.3 3 3l.7-.6c.3-.3.6-.3.9-.1l1.3 1c.3.3.3.7-.2 1-1 .6-2.1.4-3.2-.2-2-.9-3.7-2.6-4.6-4.6-.6-1.1-.8-2.2-.2-3.2Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="visit-action-copy">
+                    <small>{t("visit.whatsappLabel")}</small>
+                    <strong>{t("visit.whatsapp")}</strong>
+                  </span>
+                  <span className="visit-contact-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
               <div className="visit-social-links">
-                <a href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer">
-                  <span>Instagram</span><span className="visit-social-handle">{cafeInfo.instagramHandle}</span><span aria-hidden="true">↗</span>
+                <a href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${cafeInfo.instagramHandle}`}>
+                  <span className="visit-social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.6" />
+                      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.6" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="visit-social-copy">
+                    <small>Instagram</small>
+                    <strong>{cafeInfo.instagramHandle}</strong>
+                  </span>
+                  <span className="visit-social-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href={cafeInfo.tiktokUrl} target="_blank" rel="noopener noreferrer">
-                  <span>TikTok</span><span className="visit-social-handle">{cafeInfo.tiktokHandle}</span><span aria-hidden="true">↗</span>
+                <a href={cafeInfo.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label={`TikTok ${cafeInfo.tiktokHandle}`}>
+                  <span className="visit-social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M14 4v10.2a3.3 3.3 0 1 1-3-3.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M14 4c.4 2.2 1.8 3.8 4 4.3v3.1c-1.5-.2-2.8-.8-4-1.7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="visit-social-copy">
+                    <small>TikTok</small>
+                    <strong>{cafeInfo.tiktokHandle}</strong>
+                  </span>
+                  <span className="visit-social-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>

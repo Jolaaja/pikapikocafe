@@ -1200,72 +1200,196 @@ h2 {
   align-self: center;
 }
 
-.visit-card h3 a {
-  min-height: 0;
-  padding: 0;
-  display: inline;
-  color: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-
 .visit-card-contact {
   display: block;
+  margin: 14px 0;
+  padding: 24px;
+  border: 1px solid rgba(232, 210, 190, 0.18);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(183, 125, 82, 0.2), transparent 44%),
+    linear-gradient(132deg, #30211b 0%, #493329 62%, #3b392e 100%);
+  box-shadow: 0 16px 36px rgba(48, 33, 27, 0.14);
+  color: var(--paper);
 }
 
-.visit-contact-primary {
+.visit-card + .visit-card.visit-card-contact {
+  border-top: 1px solid rgba(232, 210, 190, 0.18);
+}
+
+.visit-card-contact .visit-label {
+  color: var(--caramel-light);
+}
+
+.visit-card-contact .visit-contact-intro h3 {
+  margin: 10px 0 0;
+  color: var(--paper);
+  font-size: clamp(24px, 2.7vw, 29px);
+  line-height: 1.15;
+}
+
+.visit-card-contact .visit-contact-intro p {
+  min-height: 0;
+  margin: 7px 0 0;
+  padding: 0;
+  display: block;
+  color: rgba(255, 249, 242, 0.72);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.visit-contact-actions {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.visit-card-contact .visit-contact-action {
+  min-width: 0;
+  min-height: 66px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  gap: 10px;
+  border: 1px solid rgba(255, 249, 242, 0.18);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
-.visit-contact-primary > div {
+.visit-card-contact .visit-contact-action:hover {
+  color: inherit;
+  transform: translateY(-2px);
+}
+
+.visit-card-contact .visit-whatsapp-link {
+  border-color: transparent;
+  background: linear-gradient(120deg, #fffaf3 0%, #f1dfca 100%);
+  color: var(--espresso);
+}
+
+.visit-card-contact .visit-whatsapp-link:hover {
+  background: #fffdf9;
+}
+
+.visit-contact-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.visit-contact-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.visit-whatsapp-icon {
+  background: rgba(72, 112, 82, 0.12);
+  color: #52775b;
+}
+
+.visit-action-copy,
+.visit-social-copy {
   min-width: 0;
+  display: grid;
+  gap: 4px;
 }
 
-.visit-card h3 a {
+.visit-action-copy small,
+.visit-social-copy small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.visit-action-copy small {
+  opacity: 0.68;
+}
+
+.visit-action-copy strong {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.visit-contact-primary .visit-whatsapp-link {
-  min-height: 44px;
-  padding: 9px 13px;
-  flex: 0 0 auto;
-  background: var(--espresso);
-  color: var(--paper);
-  font-weight: 700;
-  transition: background-color 180ms ease, transform 180ms ease;
+.visit-card-contact .visit-contact-arrow {
+  margin-left: auto;
+  color: var(--caramel-text);
 }
 
-.visit-contact-primary .visit-whatsapp-link:hover {
-  background: var(--espresso-light);
+.visit-social-links {
+  margin-top: 16px;
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid rgba(255, 249, 242, 0.16);
+}
+
+.visit-card-contact .visit-social-links a {
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 249, 242, 0.13);
+  background: rgba(255, 249, 242, 0.045);
+  color: var(--paper);
+  font-size: 12px;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.visit-card-contact .visit-social-links a:hover {
+  border-color: rgba(232, 210, 190, 0.38);
+  background: rgba(255, 249, 242, 0.09);
   color: var(--paper);
   transform: translateY(-2px);
 }
 
-.visit-contact-primary .visit-whatsapp-link > span[aria-hidden="true"] {
+.visit-social-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
   color: var(--caramel-light);
 }
 
-.visit-social-links {
-  margin-top: 12px;
-  padding-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  border-top: 1px solid var(--line);
+.visit-social-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
-.visit-social-links a {
-  min-height: 34px;
-  padding: 5px 0;
-  gap: 6px;
-  font-size: 12px;
+.visit-social-copy {
+  gap: 3px;
 }
 
-.visit-social-handle {
-  color: #897a6d;
+.visit-social-copy small {
+  color: rgba(255, 249, 242, 0.66);
+}
+
+.visit-social-copy strong {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.visit-card-contact .visit-social-links a > .visit-social-arrow {
+  margin-left: auto;
+  color: var(--caramel-light);
 }
 
 .visit-amenities {
@@ -1945,14 +2069,18 @@ html.motion-ready [data-reveal].is-visible {
     align-self: flex-start;
   }
 
-  .visit-contact-primary {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
+  .visit-card.visit-card-contact {
+    margin: 10px 0;
+    padding: 20px;
   }
 
-  .visit-social-links {
-    gap: 0 14px;
+  .visit-contact-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .visit-card-contact .visit-social-links {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .story-section {
