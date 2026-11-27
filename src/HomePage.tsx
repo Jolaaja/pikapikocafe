@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { copy } from "./home-copy";
-import cafeInterior from "../assets/cafe-interior.webp";
-import nightTerrace from "../assets/night-terrace.webp";
+import cafeBarShelves from "../assets/cafe-bar-shelves.webp";
+import cafeDiningArea from "../assets/cafe-dining-area.webp";
+import cafeEspressoBar from "../assets/cafe-espresso-bar.webp";
+import cafeGameArea from "../assets/cafe-game-area.webp";
+import cafeInteriorSeating from "../assets/cafe-interior-seating.webp";
 import pikaPikoLogo from "../assets/pika-piko-logo.webp";
-import sunlitInterior from "../assets/sunlit-interior.webp";
-import terraceSeating from "../assets/terrace-seating.webp";
-import terraceSunset from "../assets/terrace-sunset.webp";
+import cafeServiceCounter from "../assets/cafe-service-counter.webp";
+import cafeTerraceEvening from "../assets/cafe-terrace-evening.webp";
+import cafeWindowSeating from "../assets/cafe-window-seating.webp";
 import menuData from "../menu-data.json";
+import teaHerbalDisplay from "../assets/tea-herbal-display.webp";
 
 const menuCardDefinitions = [
   {
@@ -77,8 +81,8 @@ function IntroOverlay({ onFinish }: { onFinish: () => void }) {
       }
     }}>
       <picture className="site-intro-media">
-        <source media="(max-width: 700px)" srcSet={terraceSunset} />
-        <img src={cafeInterior} alt="" fetchPriority="high" />
+        <source media="(max-width: 700px)" srcSet={cafeEspressoBar} />
+        <img src={cafeServiceCounter} alt="" fetchPriority="high" />
       </picture>
       <div className="site-intro-content">
         <img className="site-intro-logo" src={pikaPikoLogo} alt="" />
@@ -184,7 +188,7 @@ export default function HomePage() {
       <main id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <figure className="hero-media" aria-hidden="true">
-            <picture><source media="(max-width: 700px)" srcSet={terraceSunset} /><img src={cafeInterior} alt="" fetchPriority="high" /></picture>
+            <picture><source media="(max-width: 700px)" srcSet={cafeEspressoBar} /><img src={cafeServiceCounter} alt="" fetchPriority="high" /></picture>
           </figure>
           <div className="hero-content">
             <p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /><span>{t("hero.eyebrow")}</span></p>
@@ -240,7 +244,7 @@ export default function HomePage() {
         </section>
 
         <section className="space-section" id="space" aria-labelledby="space-title">
-          <div className="space-image"><img src={sunlitInterior} alt={t("images.interior")} loading="lazy" decoding="async" /><span className="image-index">{t("space.imageLabel")}</span></div>
+          <div className="space-image"><img src={cafeTerraceEvening} alt={t("images.terraceEvening")} loading="lazy" decoding="async" /><span className="image-index">{t("space.imageLabel")}</span></div>
           <div className="space-copy"><p className="eyebrow eyebrow-light">{t("space.eyebrow")}</p><h2 id="space-title"><span>{t("space.titleA")}</span><br /><em>{t("space.titleB")}</em></h2><p>{t("space.description")}</p><a className="light-link" href="#gallery"><span>{t("space.link")}</span> <span aria-hidden="true">↗</span></a></div>
         </section>
 
@@ -248,9 +252,12 @@ export default function HomePage() {
           <div className="gallery-heading" data-reveal><div><p className="eyebrow">{t("gallery.eyebrow")}</p><h2 id="gallery-title"><span>{t("gallery.titleA")}</span><br /><em>{t("gallery.titleB")}</em></h2></div><p>{t("gallery.description")}</p></div>
           <div className="gallery-grid">
             {[
-              ["gallery-item-tall", terraceSeating, "images.terrace", "gallery.terrace"],
-              ["", cafeInterior, "images.cafe", "gallery.interior"],
-              ["gallery-item-wide", nightTerrace, "images.night", "gallery.night"]
+              ["gallery-item-tall", cafeInteriorSeating, "images.interiorSeating", "gallery.interiorSeating"],
+              ["", teaHerbalDisplay, "images.herbalDisplay", "gallery.herbalDisplay"],
+              ["gallery-item-wide", cafeBarShelves, "images.barShelves", "gallery.barShelves"],
+              ["", cafeGameArea, "images.gameArea", "gallery.gameArea"],
+              ["", cafeDiningArea, "images.diningArea", "gallery.diningArea"],
+              ["", cafeWindowSeating, "images.windowSeating", "gallery.windowSeating"]
             ].map(([className, image, alt, label], index) => (
               <figure className={`gallery-item ${className}`} data-reveal data-reveal-delay={index * 100} key={image}>
                 <img src={image} alt={t(alt)} loading="lazy" decoding="async" />
