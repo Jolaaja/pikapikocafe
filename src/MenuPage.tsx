@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import menuData from "../menu-data.json";
 import pikaPikoLogo from "../assets/pika-piko-logo.webp";
+import { cafeInfo } from "./cafe-info";
 
 type Language = "id" | "en";
 type Temperature = "cold" | "hot";
@@ -27,7 +28,7 @@ const foodCategoryIds = new Set(["main-course", "bowls", "snacks", "light-meal"]
 const copy = {
   id: {
     title: "Menu Pika Piko Cafe",
-    description: "Lihat menu kopi, makanan, mocktail, teh, dan minuman herbal Pika Piko Cafe.",
+    description: "Lihat menu kopi, makanan, mocktail, teh, dan minuman herbal Pika Piko Cafe di Cileunyi, Kabupaten Bandung.",
     skip: "Langsung ke menu",
     home: "Pika Piko Cafe — beranda",
     homeLink: "Kembali ke beranda",
@@ -52,15 +53,17 @@ const copy = {
     temperatureLabel: "Pilihan sajian",
     cold: "Dingin",
     hot: "Panas",
-    visitEyebrow: "Sampai jumpa di cafe",
-    visitTitle: "Nikmati jeda di Pika Piko.",
+    visitEyebrow: "Lokasi & kontak",
+    visitTitle: "Kunjungi Pika Piko Cafe.",
+    addressLabel: "Alamat",
     directions: "Buka lokasi di Google Maps",
+    whatsapp: "Hubungi via WhatsApp",
     footerHome: "Pika Piko Cafe",
     footerNote: "Menu dan harga dapat berubah."
   },
   en: {
     title: "Pika Piko Cafe Menu",
-    description: "Explore coffee, food, mocktails, tea, and herbal drinks at Pika Piko Cafe.",
+    description: "Explore coffee, food, mocktails, tea, and herbal drinks at Pika Piko Cafe in Cileunyi, Bandung.",
     skip: "Skip to menu",
     home: "Pika Piko Cafe — home",
     homeLink: "Back to home",
@@ -85,9 +88,11 @@ const copy = {
     temperatureLabel: "Serving options",
     cold: "Cold",
     hot: "Hot",
-    visitEyebrow: "See you at the cafe",
-    visitTitle: "See you at Pika Piko.",
+    visitEyebrow: "FIND US IN CILEUNYI",
+    visitTitle: "Come see us at Pika Piko.",
+    addressLabel: "ADDRESS",
     directions: "Open location in Google Maps",
+    whatsapp: "Chat on WhatsApp",
     footerHome: "Pika Piko Cafe",
     footerNote: "Menu and prices may change."
   }
@@ -261,10 +266,20 @@ export default function MenuPage() {
             ))}
           </div>
           <section className="digital-menu-visit">
-            <div><p className="digital-menu-eyebrow">{text.visitEyebrow}</p><h2>{text.visitTitle}</h2></div>
-            <a href="https://maps.app.goo.gl/jBRzdxzhi6D8ZhKP6" target="_blank" rel="noopener noreferrer">
-              <span>{text.directions}</span><span aria-hidden="true">↗</span>
-            </a>
+            <div className="digital-menu-visit-copy">
+              <p className="digital-menu-eyebrow">{text.visitEyebrow}</p>
+              <h2>{text.visitTitle}</h2>
+              <p className="digital-menu-visit-address-label">{text.addressLabel}</p>
+              <address className="digital-menu-visit-address">{cafeInfo.address.join(", ")}</address>
+            </div>
+            <div className="digital-menu-visit-actions">
+              <a href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer">
+                <span>{text.directions}</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href={cafeInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <span>{text.whatsapp}</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </section>
         </div>
       </main>

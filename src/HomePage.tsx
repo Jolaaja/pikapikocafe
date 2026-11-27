@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { copy } from "./home-copy";
+import { cafeInfo } from "./cafe-info";
 import cafeBarShelves from "../assets/cafe-bar-shelves.webp";
 import cafeDiningArea from "../assets/cafe-dining-area.webp";
 import cafeEspressoBar from "../assets/cafe-espresso-bar.webp";
@@ -196,17 +197,11 @@ export default function HomePage() {
             <p className="hero-intro">{t("hero.intro")}</p>
             <div className="hero-actions flex items-center">
               <a className="button button-light" href="#menu"><span>{t("hero.menu")}</span> <span aria-hidden="true">↗</span></a>
-              <a className="hero-secondary" href="https://maps.app.goo.gl/jBRzdxzhi6D8ZhKP6" target="_blank" rel="noopener noreferrer"><span>{t("hero.directions")}</span> <span aria-hidden="true">↗</span></a>
+              <a className="hero-secondary" href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer"><span>{t("hero.directions")}</span> <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <p className="hero-caption"><span>01 — 03</span> <span>{t("hero.caption")}</span></p>
-          <a className="scroll-cue" href="#highlights" aria-label={t("hero.scrollLabel")}><span /><span>{t("hero.scroll")}</span></a>
-        </section>
-
-        <section className="highlights" id="highlights" aria-label={t("highlights.label")}>
-          <p><span>01</span> <span>{t("highlights.one")}</span></p>
-          <p><span>02</span> <span>{t("highlights.two")}</span></p>
-          <p><span>03</span> <span>{t("highlights.three")}</span></p>
+          <a className="scroll-cue" href="#menu" aria-label={t("hero.scrollLabel")}><span /><span>{t("hero.scroll")}</span></a>
         </section>
 
         <section className="menu-section section-wrap" id="menu" aria-labelledby="menu-title">
@@ -243,6 +238,12 @@ export default function HomePage() {
           <a className="menu-full-link" href="/menu.html"><span>{t("menu.fullMenu")}</span><span aria-hidden="true">↗</span></a>
         </section>
 
+        <section className="highlights" id="highlights" aria-label={t("highlights.label")}>
+          <p><span>01</span> <span>{t("highlights.one")}</span></p>
+          <p><span>02</span> <span>{t("highlights.two")}</span></p>
+          <p><span>03</span> <span>{t("highlights.three")}</span></p>
+        </section>
+
         <section className="space-section" id="space" aria-labelledby="space-title">
           <div className="space-image"><img src={cafeTerraceEvening} alt={t("images.terraceEvening")} loading="lazy" decoding="async" /><span className="image-index">{t("space.imageLabel")}</span></div>
           <div className="space-copy"><p className="eyebrow eyebrow-light">{t("space.eyebrow")}</p><h2 id="space-title"><span>{t("space.titleA")}</span><br /><em>{t("space.titleB")}</em></h2><p>{t("space.description")}</p><a className="light-link" href="#gallery"><span>{t("space.link")}</span> <span aria-hidden="true">↗</span></a></div>
@@ -276,11 +277,14 @@ export default function HomePage() {
           <div className="visit-heading" data-reveal><p className="eyebrow">{t("visit.eyebrow")}</p><h2 id="visit-title"><span>{t("visit.titleA")}</span><br /><em>{t("visit.titleB")}</em></h2></div>
           <div className="visit-details">
             <article className="visit-card" data-reveal>
-              <div>
+              <div className="visit-card-address">
                 <span className="visit-label">{t("visit.location")}</span>
                 <h3>Pika Piko Cafe</h3>
+                <address className="visit-address">
+                  {cafeInfo.address.map((line) => <span key={line}>{line}</span>)}
+                </address>
               </div>
-              <a href="https://maps.app.goo.gl/jBRzdxzhi6D8ZhKP6" target="_blank" rel="noopener noreferrer">
+              <a href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer">
                 <span>{t("visit.map")}</span><span aria-hidden="true">↗</span>
               </a>
             </article>
@@ -291,11 +295,39 @@ export default function HomePage() {
               </div>
               <p>{t("visit.hoursValue")}</p>
             </article>
+            <article className="visit-card visit-card-contact" data-reveal>
+              <div>
+                <span className="visit-label">{t("visit.contact")}</span>
+                <h3><a href={cafeInfo.phoneUrl}>{cafeInfo.phone}</a></h3>
+              </div>
+              <div className="visit-contact-links">
+                <a className="visit-whatsapp-link" href={cafeInfo.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  {t("visit.whatsapp")} <span aria-hidden="true">↗</span>
+                </a>
+                <a href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  Instagram {cafeInfo.instagramHandle} <span aria-hidden="true">↗</span>
+                </a>
+                <a href={cafeInfo.tiktokUrl} target="_blank" rel="noopener noreferrer">
+                  TikTok {cafeInfo.tiktokHandle} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article className="visit-card visit-card-amenities" data-reveal>
+              <div>
+                <span className="visit-label">{t("visit.amenities")}</span>
+                <ul className="visit-amenities">
+                  <li>{t("visit.parking")}</li>
+                  <li>{t("visit.wifi")}</li>
+                  <li>{t("visit.billiards")}</li>
+                  <li>{t("visit.terrace")}</li>
+                </ul>
+              </div>
+            </article>
           </div>
         </section>
 
         <section className="last-call" aria-labelledby="last-call-title">
-          <div className="last-call-inner" data-reveal><p className="eyebrow eyebrow-light">{t("last.eyebrow")}</p><h2 id="last-call-title"><span>{t("last.titleA")}</span><br /><em>{t("last.titleB")}</em></h2><a className="button button-outline" href="https://maps.app.goo.gl/jBRzdxzhi6D8ZhKP6" target="_blank" rel="noopener noreferrer"><span>{t("last.cta")}</span><span aria-hidden="true">↗</span></a></div>
+          <div className="last-call-inner" data-reveal><p className="eyebrow eyebrow-light">{t("last.eyebrow")}</p><h2 id="last-call-title"><span>{t("last.titleA")}</span><br /><em>{t("last.titleB")}</em></h2><a className="button button-outline" href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer"><span>{t("last.cta")}</span><span aria-hidden="true">↗</span></a></div>
           <span className="last-call-side" aria-hidden="true">PIKA PIKO CAFE · MOMEN BAIK, SETIAP HARI</span>
         </section>
       </main>

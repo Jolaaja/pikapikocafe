@@ -528,21 +528,22 @@ h2 em {
 
 .scroll-cue {
   position: absolute;
-  bottom: 35px;
+  bottom: 42px;
   left: 8.5%;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
   color: rgba(255, 250, 243, 0.72);
   font-size: 11px;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.14em;
   animation: hero-element-in 760ms 860ms var(--ease-premium) both;
 }
 
-.scroll-cue span {
+.scroll-cue > span:first-child {
   width: 24px;
   height: 1px;
+  flex: 0 0 auto;
   background: var(--caramel-light);
   animation: cue-pulse 1.8s ease-in-out infinite;
 }
@@ -1181,6 +1182,61 @@ h2 {
   line-height: 1.8;
 }
 
+.visit-card-address {
+  min-width: 0;
+  align-self: flex-start;
+}
+
+.visit-address {
+  margin-top: 10px;
+  display: grid;
+  color: #77695c;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.75;
+}
+
+.visit-card-address + a {
+  align-self: center;
+}
+
+.visit-card h3 a {
+  min-height: 0;
+  padding: 0;
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.visit-contact-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 17px;
+}
+
+.visit-contact-links .visit-whatsapp-link {
+  color: var(--caramel-text);
+  font-weight: 700;
+}
+
+.visit-amenities {
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.visit-amenities li {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  color: var(--espresso-light);
+  font-size: 13px;
+}
+
 .last-call {
   position: relative;
   min-height: 460px;
@@ -1644,13 +1700,14 @@ html.motion-ready [data-reveal].is-visible {
   }
 
   .hero-caption {
-    right: 7%;
-    bottom: 24px;
-    font-size: 11px;
+    display: none;
   }
 
   .scroll-cue {
-    display: none;
+    bottom: 24px;
+    left: 7%;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
 
   .highlights {
@@ -1825,6 +1882,14 @@ html.motion-ready [data-reveal].is-visible {
 
   .visit-card h3 {
     margin: 12px 0 6px;
+  }
+
+  .visit-card-address + a {
+    align-self: flex-start;
+  }
+
+  .visit-contact-links {
+    gap: 0 12px;
   }
 
   .story-section {

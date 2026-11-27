@@ -469,7 +469,7 @@ button:focus-visible {
   margin-top: 70px;
   padding: 30px 32px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   background: var(--menu-ink);
@@ -488,16 +488,39 @@ button:focus-visible {
   line-height: 1;
 }
 
-.digital-menu-visit > a {
+.digital-menu-visit-address-label {
+  margin: 20px 0 5px;
+  color: #d5ad8a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.digital-menu-visit-address {
+  max-width: 650px;
+  margin: 0;
+  color: rgba(255, 250, 243, 0.8);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.75;
+}
+
+.digital-menu-visit-actions {
+  min-width: max-content;
+  display: grid;
+  gap: 12px;
+}
+
+.digital-menu-visit-actions > a {
   padding-bottom: 7px;
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   border-bottom: 1px solid #d5ad8a;
   color: #f4d5b5;
   font-size: 14px;
   font-weight: 650;
-  white-space: nowrap;
 }
 
 .digital-menu-footer {
@@ -593,6 +616,11 @@ button:focus-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: 18px;
+  }
+
+  .digital-menu-visit-actions {
+    width: 100%;
+    min-width: 0;
   }
 
   .digital-menu-footer {
