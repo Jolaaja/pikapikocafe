@@ -37,8 +37,9 @@ const copy = {
     languageEnShort: "EN",
     eyebrow: "PIKA PIKO CAFE · MENU",
     subtitle: "Temukan kopi, makanan, dan minuman untuk menemani jeda.",
-    posterLink: "Unduh poster menu A4",
-    posterHint: "Poster bilingual · A4 landscape",
+    viewMenu: "Lihat menu lengkap",
+    posterLink: "Unduh poster QR · A4",
+    posterHint: "Untuk dicetak · QR menuju menu digital",
     categoryPhotos: "Foto pilihan dari menu {category}",
     productPhotoAlt: "Foto menu {product}",
     searchLabel: "Cari di menu",
@@ -69,8 +70,9 @@ const copy = {
     languageEnShort: "EN",
     eyebrow: "PIKA PIKO CAFE · MENU",
     subtitle: "Find coffee, food, and drinks to make your pause a little better.",
-    posterLink: "Download A4 menu poster",
-    posterHint: "Bilingual poster · A4 landscape",
+    viewMenu: "View the full menu",
+    posterLink: "Download QR poster · A4",
+    posterHint: "For printing · QR links to the digital menu",
     categoryPhotos: "Selected photos from the {category} menu",
     productPhotoAlt: "Menu photo: {product}",
     searchLabel: "Search the menu",
@@ -171,7 +173,10 @@ export default function MenuPage() {
             <h1 id="menu-page-title">{text.title}</h1>
             <p className="digital-menu-description">{text.subtitle}</p>
             <div className="digital-menu-actions">
-              <a className="poster-download" href="/menu-poster.svg" download="menu-pika-piko-a4.svg">
+              <a className="menu-view-full" href="#menu-category-results">
+                <span>{text.viewMenu}</span><span aria-hidden="true">↓</span>
+              </a>
+              <a className="poster-download-link" href="/menu-poster.svg" download="menu-pika-piko-a4.svg">
                 <span>{text.posterLink}</span><span aria-hidden="true">↓</span>
               </a>
               <span className="poster-format">{text.posterHint}</span>
