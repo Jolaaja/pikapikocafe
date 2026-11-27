@@ -89,20 +89,20 @@ function IntroOverlay({ onFinish }: { onFinish: () => void }) {
         <span className="site-intro-name">pika piko</span>
         <span className="site-intro-caption">CAFE</span>
         <span className="site-intro-rule" />
-        <span className="site-intro-tagline">{copy.id["intro.tagline"]}</span>
+        <span className="site-intro-tagline">{copy.en["intro.tagline"]}</span>
       </div>
     </div>
   );
 }
 
 export default function HomePage() {
-  const t = (key: string) => copy.id[key] ?? key;
+  const t = (key: string) => copy.en[key] ?? key;
   const [showIntro, setShowIntro] = useState(
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 
   useEffect(() => {
-    document.documentElement.lang = "id";
+    document.documentElement.lang = "en";
     document.title = t("page.title");
     const metaValues: Record<string, string> = {
       'meta[name="description"]': t("page.description"),

@@ -22,6 +22,7 @@ type MenuCategory = {
 };
 
 const categories = menuData.categories as MenuCategory[];
+const foodCategoryIds = new Set(["main-course", "bowls", "snacks", "light-meal"]);
 
 const copy = {
   id: {
@@ -69,23 +70,23 @@ const copy = {
     languageIdShort: "ID",
     languageEnShort: "EN",
     eyebrow: "PIKA PIKO CAFE · MENU",
-    subtitle: "Find coffee, food, and drinks to make your pause a little better.",
+    subtitle: "Coffee, comforting food, and drinks to enjoy while you unwind.",
     viewMenu: "View the full menu",
     posterLink: "Download QR poster · A4",
     posterHint: "For printing · QR links to the digital menu",
     categoryPhotos: "Selected photos from the {category} menu",
     productPhotoAlt: "Menu photo: {product}",
     searchLabel: "Search the menu",
-    searchPlaceholder: "Try palm sugar coffee, matcha, or rice",
+    searchPlaceholder: "Try: palm sugar coffee, matcha, or nasi goreng",
     searchResults: "{count} menu items found",
     searchAvailable: "{count} items available",
-    searchEmpty: "No matching items. Try another search.",
+    searchEmpty: "No matches yet. Try another search.",
     categoryNavLabel: "Browse menu categories",
     temperatureLabel: "Serving options",
     cold: "Cold",
     hot: "Hot",
     visitEyebrow: "See you at the cafe",
-    visitTitle: "Take a pause at Pika Piko.",
+    visitTitle: "See you at Pika Piko.",
     directions: "Open location in Google Maps",
     footerHome: "Pika Piko Cafe",
     footerNote: "Menu and prices may change."
@@ -96,7 +97,7 @@ const priceFormatter = new Intl.NumberFormat("id-ID", { style: "currency", curre
 
 export default function MenuPage() {
   const [search, setSearch] = useState("");
-  const [language, setLanguage] = useState<Language>("id");
+  const [language, setLanguage] = useState<Language>("en");
   const text = copy[language];
   const normalizedSearch = search.trim().toLocaleLowerCase();
   const visibleCategories = categories
@@ -236,7 +237,11 @@ export default function MenuPage() {
                       )}
                       <div className="digital-menu-item-details">
                         <h3 className="digital-menu-item-name">{item.name}</h3>
-                        {item.note && <p className="digital-menu-item-note">{item.note[language]}</p>}
+                        {item.note && (
+                          <p className="digital-menu-item-note">
+                            {item.note[language === "en" && foodCategoryIds.has(category.id) ? "id" : language]}
+                          </p>
+                        )}
                         {item.temperatures && item.temperatures.length > 0 && (
                           <p className="digital-menu-item-options" aria-label={text.temperatureLabel}>
                             {item.temperatures.map((temperature) => text[temperature]).join(" · ")}

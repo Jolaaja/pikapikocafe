@@ -5,7 +5,7 @@
       "title": { "id": "Main Course", "en": "Main Course" },
       "description": {
         "id": "Hidangan utama khas Pika Piko, disajikan dengan bahan segar.",
-        "en": "Pika Piko favorites, prepared with fresh ingredients."
+        "en": "Comforting favorites made with fresh ingredients and Pika Piko flavor."
       },
       "items": [
         {
@@ -42,7 +42,7 @@
       "title": { "id": "Noodles / Rice Bowl", "en": "Noodles / Rice Bowl" },
       "description": {
         "id": "Pilihan nasi atau mi dengan topping favorit.",
-        "en": "Choose rice or noodles with your favorite topping."
+        "en": "Pick rice or noodles, then choose a favorite topping."
       },
       "items": [
         {
@@ -79,7 +79,7 @@
       "title": { "id": "Snack", "en": "Snacks" },
       "description": {
         "id": "Camilan untuk menemani obrolan dan waktu santai.",
-        "en": "Snacks to enjoy while catching up or taking a break."
+        "en": "Easy bites to share over a chat or a coffee."
       },
       "items": [
         {
@@ -116,7 +116,7 @@
       "title": { "id": "Light Meal", "en": "Light Meals" },
       "description": {
         "id": "Pilihan sajian ringan dan makanan hangat.",
-        "en": "Light bites and comforting warm dishes."
+        "en": "A few light bites and warm, comforting dishes."
       },
       "items": [
         {
@@ -162,7 +162,7 @@
       "title": { "id": "Coffee Series", "en": "Coffee Series" },
       "description": {
         "id": "Pilihan Classic Coffee dan racikan Pikako Series.",
-        "en": "Classic Coffee favorites and Pikako Series creations."
+        "en": "Classic coffee favorites alongside our own Pikako Series creations."
       },
       "images": [
         "/menu-items/coffee-iced.webp",
@@ -192,7 +192,7 @@
       "title": { "id": "Tea Series", "en": "Tea Series" },
       "description": {
         "id": "Teh pilihan yang tersedia panas maupun dingin.",
-        "en": "A selection of teas, available hot or cold."
+        "en": "A selection of teas, served hot or over ice."
       },
       "images": [
         "/menu-items/tea-iced.webp",
@@ -213,7 +213,7 @@
       "title": { "id": "Mocktail", "en": "Mocktails" },
       "description": {
         "id": "Racikan minuman dingin tanpa alkohol.",
-        "en": "Refreshing alcohol-free mixed drinks."
+        "en": "Refreshing, alcohol-free drinks made for easy sipping."
       },
       "images": [
         "/menu-items/mocktail-pink.webp",
@@ -244,7 +244,7 @@
       "title": { "id": "Milky Series", "en": "Milky Series" },
       "description": {
         "id": "Minuman susu dingin dengan pilihan rasa creamy.",
-        "en": "Creamy, cold milk-based drinks."
+        "en": "Cold, creamy drinks in a range of favorite flavors."
       },
       "images": [
         "/menu-items/milk-matcha.webp",
@@ -280,7 +280,7 @@
       "title": { "id": "Artisan Tea & Herbal Drink", "en": "Artisan Tea & Herbal Drinks" },
       "description": {
         "id": "Racikan artisan tea dan minuman herbal.",
-        "en": "Artisan tea and herbal drink selections."
+        "en": "A selection of artisan teas and herbal drinks."
       },
       "images": ["/menu-items/herbal-tea.webp"],
       "notes": [
