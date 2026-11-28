@@ -71,7 +71,7 @@ try {
     socialTitle: "Our Menu | Coffee, Food & Drinks · Menu Pika Piko Cafe",
     socialDescription: "Explore our coffee, food, tea & drinks. Lihat menu Pika Piko Cafe di Cileunyi, Bandung.",
     url: "https://pikapiko-cafe.my.id/menu.html",
-    imageAlt: "Menu digital Pika Piko Cafe dengan foto suasana bar kopi"
+    imageAlt: "Logo Pika Piko Cafe"
   });
 
   await writeFile(resolve(outputDirectory, "index.html"), homeHtml, "utf8");

@@ -30,6 +30,111 @@ const qrSvg = await QRCode.toString(menuUrl.href, {
 
 await writeFile(resolve(publicDirectory, "menu-qr.svg"), qrSvg, "utf8");
 
+function createMenuQrPdf(svg) {
+  const pathData = svg.match(/<path stroke="#30221d" d="([^"]+)"/)?.[1];
+  if (!pathData) {
+    throw new Error("Could not read the generated menu QR path for the PDF.");
+  }
+
+  const tokens = pathData.match(/[MmHh]|-?(?:\d+(?:\.\d*)?|\.\d+)/g) || [];
+  const segments = [];
+  let x = 0;
+  let y = 0;
+  let command = "";
+  const nextNumber = (index) => {
+    const value = Number(tokens[index]);
+    if (!Number.isFinite(value)) throw new Error("Invalid coordinate in menu QR path.");
+    return value;
+  };
+
+  for (let index = 0; index < tokens.length;) {
+    if (/^[MmHh]$/.test(tokens[index])) command = tokens[index++];
+    if (command === "M") {
+      x = nextNumber(index++);
+      y = nextNumber(index++);
+    } else if (command === "m") {
+      x += nextNumber(index++);
+      y += nextNumber(index++);
+    } else if (command === "h") {
+      const nextX = x + nextNumber(index++);
+      segments.push([x, y, nextX, y]);
+      x = nextX;
+    } else {
+      throw new Error(`Unsupported command in menu QR path: ${command}`);
+    }
+  }
+
+  const pageWidth = 595.276;
+  const pageHeight = 841.89;
+  const panelSize = 342;
+  const panelX = (pageWidth - panelSize) / 2;
+  const panelY = 315;
+  const qrSize = 330;
+  const qrX = (pageWidth - qrSize) / 2;
+  const qrY = panelY + (panelSize - qrSize) / 2;
+  const unit = qrSize / 45;
+  const commands = [
+    "q",
+    "0.957 0.933 0.894 rg",
+    `0 0 ${pageWidth} ${pageHeight} re f`,
+    "0.22 0.16 0.13 rg",
+    "BT /F2 11 Tf 64 773 Td (PIKA PIKO CAFE) Tj ET",
+    "BT /F2 32 Tf 64 720 Td (Our Menu) Tj ET",
+    "0.43 0.36 0.30 rg",
+    "BT /F1 12 Tf 64 692 Td (Coffee, food & drinks | Kopi, makanan & minuman) Tj ET",
+    "1 1 1 rg",
+    `${panelX} ${panelY} ${panelSize} ${panelSize} re f`,
+    "0.84 0.78 0.69 RG 0.8 w",
+    `${panelX} ${panelY} ${panelSize} ${panelSize} re S`,
+    "0.188 0.133 0.114 RG",
+    `${unit.toFixed(4)} w`,
+    "0 J 0 j"
+  ];
+
+  for (const [startX, startY, endX, endY] of segments) {
+    const pdfStartX = qrX + startX * unit;
+    const pdfStartY = qrY + (45 - startY) * unit;
+    const pdfEndX = qrX + endX * unit;
+    const pdfEndY = qrY + (45 - endY) * unit;
+    commands.push(`${pdfStartX.toFixed(4)} ${pdfStartY.toFixed(4)} m ${pdfEndX.toFixed(4)} ${pdfEndY.toFixed(4)} l`);
+  }
+
+  commands.push(
+    "S",
+    "0.22 0.16 0.13 rg",
+    "BT /F2 13 Tf 165 285 Td (Scan the QR | Pindai untuk melihat menu) Tj ET",
+    "0.43 0.36 0.30 rg",
+    "BT /F1 10 Tf 223 264 Td (pikapiko-cafe.my.id/menu.html) Tj ET",
+    "Q"
+  );
+
+  const content = `${commands.join("\n")}\n`;
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+    `<< /Length ${Buffer.byteLength(content, "ascii")} >>\nstream\n${content}endstream`
+  ];
+
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  objects.forEach((object, index) => {
+    offsets.push(Buffer.byteLength(pdf, "ascii"));
+    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+  });
+  const xrefOffset = Buffer.byteLength(pdf, "ascii");
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets.slice(1)) {
+    pdf += `${String(offset).padStart(10, "0")} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+  return Buffer.from(pdf, "ascii");
+}
+
+await writeFile(resolve(publicDirectory, "menu-qr.pdf"), createMenuQrPdf(qrSvg));
+
 const escapeXml = (value) => String(value)
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
