@@ -834,12 +834,13 @@ button:focus-visible {
   }
 
   .language-switch button {
-    min-height: 32px;
+    min-height: 44px;
     padding: 0 7px;
     font-size: 9px;
   }
 
   .digital-menu-main {
+    padding-top: 34px;
     padding-right: 6%;
     padding-left: 6%;
   }
