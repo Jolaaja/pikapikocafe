@@ -71,10 +71,14 @@ function temperaturesLabel(temperatures = []) {
 
 function renderCategory(category, x, y, width, index) {
   const headerHeight = 36;
-  const itemRows = category.items.map((item) => ({
-    item,
-    height: item.temperatures && item.temperatures.length ? 23 : 17
-  }));
+  const itemRows = category.items.map((item) => {
+    const nameLines = wrapText(item.name, 30);
+    const hasTemperatures = Boolean(item.temperatures && item.temperatures.length);
+    const height = nameLines.length > 1
+      ? (hasTemperatures ? 34 : 25)
+      : (hasTemperatures ? 23 : 17);
+    return { item, nameLines, hasTemperatures, height };
+  });
   const noteLines = (category.notes || []).flatMap((note) => wrapText(`${note.id} · ${note.en}`));
   const itemsHeight = itemRows.reduce((total, row) => total + row.height, 0);
   const notesHeight = noteLines.length ? 8 + noteLines.length * 9.5 : 0;
@@ -84,20 +88,27 @@ function renderCategory(category, x, y, width, index) {
     `<rect x="${x}" y="${y}" width="${width}" height="${headerHeight}" rx="9" fill="#30221d"/>`,
     `<path d="M${x} ${y + headerHeight - 8}h${width}v8H${x}z" fill="#30221d"/>`,
     `<text x="${x + 12}" y="${y + 17}" fill="#fffaf3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">${String(index).padStart(2, "0")} · ${escapeXml(category.title.id.toUpperCase())}</text>`,
-    `<text x="${x + 12}" y="${y + 30}" fill="#d7ad88" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing=".7">${escapeXml(category.title.en.toUpperCase())}</text>`
+    ...(category.title.en.trim().toLocaleLowerCase() !== category.title.id.trim().toLocaleLowerCase()
+      ? [`<text x="${x + 12}" y="${y + 30}" fill="#d7ad88" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing=".7">${escapeXml(category.title.en.toUpperCase())}</text>`]
+      : [])
   ];
 
   let itemY = y + headerHeight;
-  for (const { item, height: rowHeight } of itemRows) {
-    const nameY = itemY + (item.temperatures && item.temperatures.length ? 10 : 12);
+  for (const { item, nameLines, hasTemperatures, height: rowHeight } of itemRows) {
+    const nameY = itemY + (hasTemperatures ? 10 : 12);
+    nameLines.forEach((line, lineIndex) => {
+      parts.push(
+        `<text x="${x + 12}" y="${nameY + lineIndex * 10}" fill="#30221d" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600">${escapeXml(line)}</text>`
+      );
+    });
+
     parts.push(
-      `<text x="${x + 12}" y="${nameY}" fill="#30221d" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600">${escapeXml(item.name)}</text>`,
       `<text x="${x + width - 12}" y="${nameY}" fill="#69452f" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" text-anchor="end">${formatPrice(item.price)}</text>`
     );
 
-    if (item.temperatures && item.temperatures.length) {
+    if (hasTemperatures) {
       parts.push(
-        `<text x="${x + 12}" y="${itemY + 20}" fill="#8d7a68" font-family="Arial, Helvetica, sans-serif" font-size="7">${escapeXml(temperaturesLabel(item.temperatures))}</text>`
+        `<text x="${x + 12}" y="${itemY + (nameLines.length > 1 ? 30 : 20)}" fill="#8d7a68" font-family="Arial, Helvetica, sans-serif" font-size="7">${escapeXml(temperaturesLabel(item.temperatures))}</text>`
       );
     }
 
@@ -165,9 +176,8 @@ const posterSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://w
   <image x="36" y="20" width="72" height="80" href="${logoHref}" xlink:href="${logoHref}" preserveAspectRatio="none" clip-path="url(#pika-piko-logo-crop)"/>
   <text x="126" y="48" fill="#30221d" font-family="Georgia, serif" font-size="26" font-weight="600">pika piko</text>
   <text x="128" y="64" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="7" letter-spacing="3.1">CAFE</text>
-  <hr>
-  <text x="38" y="108" fill="#30221d" font-family="Georgia, serif" font-size="30">Menu Kami · Our Menu</text>
-  <text x="40" y="132" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Coffee, food &amp; drinks · Kopi, makanan &amp; minuman</text>
+  <text x="38" y="132" fill="#30221d" font-family="Georgia, serif" font-size="30">Our Menu</text>
+  <text x="40" y="151" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Coffee, food &amp; drinks · Kopi, makanan &amp; minuman</text>
   <image x="970" y="19" width="120" height="120" href="${qrData}" xlink:href="${qrData}" preserveAspectRatio="xMidYMid meet"/>
   <text x="1030" y="155" fill="#30221d" font-family="Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" letter-spacing=".5" text-anchor="middle">SCAN MENU · PINDAI MENU</text>
   <path d="M36 158h1051" stroke="#cdbca9" stroke-width="1"/>
