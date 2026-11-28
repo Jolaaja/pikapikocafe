@@ -343,7 +343,7 @@ export default function HomePage() {
               </div>
               <div className="visit-social-links">
                 <div className="visit-social-heading">
-                  <span>FOLLOW ALONG</span>
+                  <span>{t("visit.follow")}</span>
                   <span aria-hidden="true" />
                 </div>
                 <a className="visit-social-instagram" href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${cafeInfo.instagramHandle}`}>
@@ -391,7 +391,7 @@ export default function HomePage() {
 
         <section className="last-call" aria-labelledby="last-call-title">
           <div className="last-call-inner" data-reveal><p className="eyebrow eyebrow-light">{t("last.eyebrow")}</p><h2 id="last-call-title"><span>{t("last.titleA")}</span><br /><em>{t("last.titleB")}</em></h2><a className="button button-outline" href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer"><span>{t("last.cta")}</span><span aria-hidden="true">↗</span></a></div>
-          <span className="last-call-side" aria-hidden="true">PIKA PIKO CAFE · MOMEN BAIK, SETIAP HARI</span>
+          <span className="last-call-side" aria-hidden="true">{t("last.side")}</span>
         </section>
       </main>
 

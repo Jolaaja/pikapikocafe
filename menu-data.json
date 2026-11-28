@@ -39,7 +39,7 @@
     },
     {
       "id": "bowls",
-      "title": { "id": "Noodles / Rice Bowl", "en": "Noodles / Rice Bowl" },
+      "title": { "id": "Rice & Noodles", "en": "Noodles / Rice Bowl" },
       "description": {
         "id": "Pilihan nasi atau mi dengan topping favorit.",
         "en": "Pick rice or noodles, then choose a favorite topping."
@@ -76,7 +76,7 @@
     },
     {
       "id": "snacks",
-      "title": { "id": "Snack", "en": "Snacks" },
+      "title": { "id": "Snacks", "en": "Snacks" },
       "description": {
         "id": "Camilan untuk menemani obrolan dan waktu santai.",
         "en": "Easy bites to share over a chat or a coffee."
@@ -113,7 +113,7 @@
     },
     {
       "id": "light-meal",
-      "title": { "id": "Light Meal", "en": "Light Meals" },
+      "title": { "id": "Light Meals", "en": "Light Meals" },
       "description": {
         "id": "Pilihan sajian ringan dan makanan hangat.",
         "en": "A few light bites and warm, comforting dishes."
@@ -241,7 +241,7 @@
     },
     {
       "id": "milky",
-      "title": { "id": "Milky Series", "en": "Milky Series" },
+      "title": { "id": "Milky Drinks", "en": "Milk Series" },
       "description": {
         "id": "Minuman susu dingin dengan pilihan rasa creamy.",
         "en": "Cold, creamy drinks in a range of favorite flavors."
@@ -277,7 +277,7 @@
     },
     {
       "id": "herbal",
-      "title": { "id": "Artisan Tea & Herbal Drink", "en": "Artisan Tea & Herbal Drinks" },
+      "title": { "id": "Artisan Tea & Herbal", "en": "Artisan Tea & Herbal Drinks" },
       "description": {
         "id": "Racikan artisan tea dan minuman herbal.",
         "en": "A selection of artisan teas and herbal drinks."

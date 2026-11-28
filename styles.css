@@ -659,6 +659,8 @@ h2 {
 
 .menu-section .section-heading .eyebrow {
   margin-bottom: 12px;
+  font-size: 13px;
+  letter-spacing: 0.17em;
 }
 
 .menu-section .section-heading h2 {
@@ -2098,7 +2100,7 @@ html.motion-ready [data-reveal].is-visible {
   .home-language-switch button {
     min-height: 44px;
     padding: 0 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .site-nav a {

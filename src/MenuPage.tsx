@@ -27,7 +27,6 @@ const categoryOrder = ["coffee", "tea", "mocktail", "milky", "herbal", "main-cou
 const categories = [...menuData.categories as MenuCategory[]].sort((first, second) =>
   categoryOrder.indexOf(first.id) - categoryOrder.indexOf(second.id)
 );
-const foodCategoryIds = new Set(["main-course", "bowls", "snacks", "light-meal"]);
 
 const copy = {
   id: {
@@ -42,26 +41,26 @@ const copy = {
     languageIdShort: "ID",
     languageEnShort: "EN",
     eyebrow: "PIKA PIKO CAFE · MENU",
-    subtitle: "Temukan kopi, makanan, dan minuman untuk menemani jeda.",
-    viewMenu: "Lihat menu lengkap",
-    posterLink: "Unduh poster QR · A4",
-    posterHint: "Untuk dicetak · QR menuju menu digital",
+    subtitle: "Coffee, comfort food, dan minuman favorit buat nemenin jeda.",
+    viewMenu: "Explore full menu",
+    posterLink: "Download QR poster · A4",
+    posterHint: "Siap cetak · QR menuju menu digital",
     categoryPhotos: "Foto pilihan dari menu {category}",
     productPhotoAlt: "Foto menu {product}",
-    searchLabel: "Cari di menu",
-    searchPlaceholder: "Cari kopi, matcha, nasi...",
+    searchLabel: "Find your favorite",
+    searchPlaceholder: "Coffee, matcha, nasi...",
     searchResults: "{count} menu ditemukan",
     searchAvailable: "{count} pilihan tersedia",
-    searchEmpty: "Belum ada menu yang cocok. Coba kata kunci lain.",
-    categoryNavLabel: "Jelajahi kategori menu",
-    temperatureLabel: "Pilihan sajian",
-    cold: "Dingin",
-    hot: "Panas",
-    visitEyebrow: "Lokasi & kontak",
+    searchEmpty: "Belum ketemu? Try kata kunci lain.",
+    categoryNavLabel: "Browse kategori menu",
+    temperatureLabel: "Serving options",
+    cold: "Cold",
+    hot: "Hot",
+    visitEyebrow: "FIND US",
     visitTitle: "Kunjungi Pika Piko Cafe.",
     addressLabel: "Alamat",
-    directions: "Buka lokasi di Google Maps",
-    whatsapp: "Hubungi via WhatsApp",
+    directions: "Get directions on Google Maps",
+    whatsapp: "Chat via WhatsApp",
     footerHome: "Pika Piko Cafe",
     footerNote: "Menu dan harga dapat berubah."
   },
@@ -251,7 +250,7 @@ export default function MenuPage() {
                         <h3 className="digital-menu-item-name">{item.name}</h3>
                         {item.note && (
                           <p className="digital-menu-item-note">
-                            {item.note[language === "en" && foodCategoryIds.has(category.id) ? "id" : language]}
+                            {item.note[language]}
                           </p>
                         )}
                         {item.temperatures && item.temperatures.length > 0 && (
