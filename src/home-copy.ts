@@ -5,8 +5,8 @@ export const copy: HomeCopy = {
   id: {
     "page.title": "Pika Piko Cafe — Ruang untuk menikmati jeda",
     "page.description": "Kopi yang diracik dengan saksama, sajian lezat, dan ruang hangat untuk menikmati jeda di Pika Piko Cafe.",
-    "og.title": "Pika Piko Cafe — Ruang untuk menikmati jeda",
-    "og.description": "Kopi yang diracik dengan saksama, sajian lezat, dan ruang hangat untuk menikmati jeda.",
+    "og.title": "Pika Piko Cafe | Coffee, good food & jeda yang hangat",
+    "og.description": "Good coffee, comfort food & a cozy place to unwind. Kopi racikan dan suasana hangat di Cileunyi, Bandung.",
     "og.imageAlt": "Area bar dan suasana interior Pika Piko Cafe",
     "skip": "Langsung ke konten",
     "language.label": "Pilih bahasa",
@@ -125,8 +125,8 @@ export const copy: HomeCopy = {
   en: {
     "page.title": "Pika Piko Cafe — Coffee, good food & a place to unwind",
     "page.description": "Good coffee, comforting bites, and a cozy place to unwind in Cileunyi, Bandung.",
-    "og.title": "Pika Piko Cafe — Coffee, good food & a place to unwind",
-    "og.description": "Good coffee, comforting bites, and a cozy place to unwind in Cileunyi, Bandung.",
+    "og.title": "Pika Piko Cafe | Coffee, good food & jeda yang hangat",
+    "og.description": "Coffee, comfort food & a cozy place to unwind. Kopi racikan, sajian lezat, dan suasana hangat di Cileunyi.",
     "og.imageAlt": "The bar and interior atmosphere at Pika Piko Cafe",
     "skip": "Skip to content",
     "language.label": "Choose language",

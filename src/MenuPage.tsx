@@ -49,6 +49,8 @@ const copy = {
   id: {
     title: "Our Menu",
     description: "Lihat menu kopi, makanan, mocktail, teh, dan minuman herbal Pika Piko Cafe di Cileunyi, Kabupaten Bandung.",
+    socialTitle: "Our Menu | Coffee, Food & Drinks · Menu Pika Piko Cafe",
+    socialDescription: "Explore our coffee, food, tea & drinks. Lihat menu Pika Piko Cafe di Cileunyi, Bandung.",
     skip: "Langsung ke menu",
     home: "Pika Piko Cafe — beranda",
     homeLink: "Kembali ke beranda",
@@ -86,6 +88,8 @@ const copy = {
   en: {
     title: "Our Menu",
     description: "Explore coffee, food, mocktails, tea, and herbal drinks at Pika Piko Cafe in Cileunyi, Bandung.",
+    socialTitle: "Our Menu | Coffee, Food & Drinks · Menu Pika Piko Cafe",
+    socialDescription: "Explore our coffee, food, tea & drinks. Lihat menu Pika Piko Cafe di Cileunyi, Bandung.",
     skip: "Skip to menu",
     home: "Pika Piko Cafe — home",
     homeLink: "Back to home",
@@ -195,10 +199,10 @@ export default function MenuPage() {
     const metaValues: Record<string, string> = {
       'meta[name="description"]': text.description,
       'meta[property="og:url"]': `${window.location.origin}/menu.html`,
-      'meta[property="og:title"]': text.title,
-      'meta[property="og:description"]': text.description,
-      'meta[name="twitter:title"]': text.title,
-      'meta[name="twitter:description"]': text.description
+      'meta[property="og:title"]': text.socialTitle,
+      'meta[property="og:description"]': text.socialDescription,
+      'meta[name="twitter:title"]': text.socialTitle,
+      'meta[name="twitter:description"]': text.socialDescription
     };
     Object.entries(metaValues).forEach(([selector, value]) => {
       const meta = document.querySelector<HTMLMetaElement>(selector);

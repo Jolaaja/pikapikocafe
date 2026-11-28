@@ -27,7 +27,7 @@ function updateMeta(html, attribute, key, value) {
   return html.replace(selector, (tag) => tag.replace(/content="[^"]*"/, `content="${escapeAttribute(value)}"`));
 }
 
-function createDocument(markup, { language, title, description, url, imageAlt }) {
+function createDocument(markup, { language, title, description, socialTitle, socialDescription, url, imageAlt }) {
   const resolvedMarkup = markup.replace(/\/assets\/([^/"?#]+)\.(webp|svg)/g, (path, name, extension) => {
     const builtAsset = builtAssets.find((file) => file.startsWith(`${name}-`) && file.endsWith(`.${extension}`));
     return builtAsset ? `/assets/${builtAsset}` : path;
@@ -40,11 +40,11 @@ function createDocument(markup, { language, title, description, url, imageAlt })
 
   html = updateMeta(html, "name", "description", description);
   html = updateMeta(html, "property", "og:url", url);
-  html = updateMeta(html, "property", "og:title", title);
-  html = updateMeta(html, "property", "og:description", description);
+  html = updateMeta(html, "property", "og:title", socialTitle);
+  html = updateMeta(html, "property", "og:description", socialDescription);
   html = updateMeta(html, "property", "og:image:alt", imageAlt);
-  html = updateMeta(html, "name", "twitter:title", title);
-  html = updateMeta(html, "name", "twitter:description", description);
+  html = updateMeta(html, "name", "twitter:title", socialTitle);
+  html = updateMeta(html, "name", "twitter:description", socialDescription);
   return html;
 }
 
@@ -59,6 +59,8 @@ try {
     language: "id",
     title: copy.id["page.title"],
     description: copy.id["page.description"],
+    socialTitle: copy.id["og.title"],
+    socialDescription: copy.id["og.description"],
     url: "https://pikapiko-cafe.my.id/",
     imageAlt: copy.id["og.imageAlt"]
   });
@@ -66,6 +68,8 @@ try {
     language: "id",
     title: "Menu Pika Piko Cafe",
     description: "Lihat menu kopi, makanan, mocktail, teh, dan minuman herbal Pika Piko Cafe di Cileunyi, Kabupaten Bandung.",
+    socialTitle: "Our Menu | Coffee, Food & Drinks · Menu Pika Piko Cafe",
+    socialDescription: "Explore our coffee, food, tea & drinks. Lihat menu Pika Piko Cafe di Cileunyi, Bandung.",
     url: "https://pikapiko-cafe.my.id/menu.html",
     imageAlt: "Menu digital Pika Piko Cafe dengan foto suasana bar kopi"
   });
