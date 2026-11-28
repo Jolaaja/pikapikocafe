@@ -3,6 +3,7 @@ import menuData from "../menu-data.json";
 import cafeEspressoBar from "../assets/cafe-espresso-bar.webp";
 import pikaPikoLogo from "../assets/pika-piko-logo.webp";
 import { cafeInfo } from "./cafe-info";
+import { readLanguagePreference, saveLanguagePreference } from "./language-preference";
 
 type Language = "id" | "en";
 type Temperature = "cold" | "hot";
@@ -105,8 +106,12 @@ const priceFormatter = new Intl.NumberFormat("id-ID", { style: "currency", curre
 
 export default function MenuPage() {
   const [search, setSearch] = useState("");
-  const [language, setLanguage] = useState<Language>("id");
+  const [language, setLanguage] = useState<Language>(readLanguagePreference);
   const text = copy[language];
+  const selectLanguage = (nextLanguage: Language) => {
+    setLanguage(nextLanguage);
+    saveLanguagePreference(nextLanguage);
+  };
   const normalizedSearch = search.trim().toLocaleLowerCase();
   const visibleCategories = categories
     .map((category) => {
@@ -169,8 +174,8 @@ export default function MenuPage() {
         </a>
         <div className="digital-menu-controls">
           <div className="language-switch" role="group" aria-label={text.language}>
-            <button type="button" className={language === "id" ? "active" : ""} aria-label={text.languageId} aria-pressed={language === "id"} onClick={() => setLanguage("id")}>{text.languageIdShort}</button>
-            <button type="button" className={language === "en" ? "active" : ""} aria-label={text.languageEn} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>{text.languageEnShort}</button>
+            <button type="button" className={language === "id" ? "active" : ""} aria-label={text.languageId} aria-pressed={language === "id"} onClick={() => selectLanguage("id")}>{text.languageIdShort}</button>
+            <button type="button" className={language === "en" ? "active" : ""} aria-label={text.languageEn} aria-pressed={language === "en"} onClick={() => selectLanguage("en")}>{text.languageEnShort}</button>
           </div>
           <a className="back-home-link" href="/">{text.homeLink}</a>
         </div>

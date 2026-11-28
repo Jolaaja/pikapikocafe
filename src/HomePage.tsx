@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { copy, type Language } from "./home-copy";
+import { readLanguagePreference, saveLanguagePreference } from "./language-preference";
 import { cafeInfo } from "./cafe-info";
 import cafeBarShelves from "../assets/cafe-bar-shelves.webp";
 import cafeDiningArea from "../assets/cafe-dining-area.webp";
@@ -108,9 +109,13 @@ function IntroOverlay({ language, onFinish }: { language: Language; onFinish: ()
 }
 
 export default function HomePage() {
-  const [language, setLanguage] = useState<Language>("id");
+  const [language, setLanguage] = useState<Language>(readLanguagePreference);
   const t = (key: string) => copy[language][key] ?? copy.en[key] ?? key;
   const [showIntro, setShowIntro] = useState(false);
+  const selectLanguage = (nextLanguage: Language) => {
+    setLanguage(nextLanguage);
+    saveLanguagePreference(nextLanguage);
+  };
 
   useEffect(() => {
     setShowIntro(shouldShowIntro());
@@ -197,8 +202,8 @@ export default function HomePage() {
         </nav>
         <div className="header-actions">
           <div className="language-switch home-language-switch" role="group" aria-label={language === "id" ? "Pilih bahasa" : "Choose language"}>
-            <button type="button" className={language === "id" ? "active" : ""} aria-label="Bahasa Indonesia" aria-pressed={language === "id"} onClick={() => setLanguage("id")}>ID</button>
-            <button type="button" className={language === "en" ? "active" : ""} aria-label="English" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
+            <button type="button" className={language === "id" ? "active" : ""} aria-label="Bahasa Indonesia" aria-pressed={language === "id"} onClick={() => selectLanguage("id")}>ID</button>
+            <button type="button" className={language === "en" ? "active" : ""} aria-label="English" aria-pressed={language === "en"} onClick={() => selectLanguage("en")}>EN</button>
           </div>
           <a className="header-link" href="#visit"><span>{t("nav.visit")}</span> <span aria-hidden="true">↗</span></a>
         </div>
