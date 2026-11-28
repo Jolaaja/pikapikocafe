@@ -70,6 +70,7 @@ const copy = {
     searchAvailable: "{count} pilihan tersedia",
     searchEmpty: "Belum ketemu? Try kata kunci lain.",
     categoryNavLabel: "Browse kategori menu",
+    allCategories: "All Menu",
     backToTop: "Kembali ke atas",
     temperatureLabel: "Serving options",
     cold: "Cold",
@@ -106,6 +107,7 @@ const copy = {
     searchAvailable: "{count} items available",
     searchEmpty: "No matches yet. Try another search.",
     categoryNavLabel: "Browse menu categories",
+    allCategories: "All Menu",
     backToTop: "Back to top",
     temperatureLabel: "Serving options",
     cold: "Cold",
@@ -124,6 +126,7 @@ const priceFormatter = new Intl.NumberFormat("id-ID", { style: "currency", curre
 
 export default function MenuPage() {
   const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [language, setLanguage] = useState<Language>(readLanguagePreference);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const text = copy[language];
@@ -132,7 +135,7 @@ export default function MenuPage() {
     saveLanguagePreference(nextLanguage);
   };
   const normalizedSearch = search.trim().toLocaleLowerCase();
-  const visibleCategories = categories
+  const searchedCategories = categories
     .map((category) => {
       if (!normalizedSearch) return category;
       const matchesCategory = `${category.title.en} ${category.title.id} ${category.description.en} ${category.description.id}`
@@ -144,8 +147,47 @@ export default function MenuPage() {
       return { ...category, items: matchesCategory ? category.items : matchingItems };
     })
     .filter((category) => category.items.length > 0);
+  const visibleCategories = selectedCategory === "all"
+    ? searchedCategories
+    : searchedCategories.filter((category) => category.id === selectedCategory);
   const visibleItemCount = visibleCategories.reduce((total, category) => total + category.items.length, 0);
   const totalItemCount = categories.reduce((total, category) => total + category.items.length, 0);
+  const renderCategory = (category: MenuCategory) => (
+    <section className="digital-menu-category" id={`menu-${category.id}`} key={category.id}>
+      <div className="digital-menu-category-heading">
+        <span className="digital-menu-category-number">{String(posterCategoryNumbers[category.id] ?? 0).padStart(2, "0")}</span>
+        <h2 className="digital-menu-category-title">{category.title[language]}</h2>
+        <p className="digital-menu-category-description">{category.description[language]}</p>
+      </div>
+      {category.images && category.images.length > 0 && (
+        <div className="digital-menu-category-gallery" role="group" aria-label={text.categoryPhotos.replace("{category}", category.title[language])}>
+          {category.images.map((image) => <img src={image} alt="" loading="lazy" decoding="async" key={image} />)}
+        </div>
+      )}
+      <ul className="digital-menu-item-list">
+        {category.items.map((item) => (
+          <li className={`digital-menu-item${item.image ? " has-image" : ""}`} key={item.name}>
+            {item.image && <img className="digital-menu-item-image" src={item.image} alt={text.productPhotoAlt.replace("{product}", item.name)} loading="lazy" decoding="async" />}
+            <div className="digital-menu-item-details">
+              <h3 className="digital-menu-item-name">{item.name}</h3>
+              {item.note && <p className="digital-menu-item-note">{item.note[language]}</p>}
+              {item.temperatures && item.temperatures.length > 0 && (
+                <p className="digital-menu-item-options" aria-label={text.temperatureLabel}>
+                  {item.temperatures.map((temperature) => text[temperature]).join(" Â· ")}
+                </p>
+              )}
+            </div>
+            <strong className="digital-menu-item-price">{priceFormatter.format(item.price)}</strong>
+          </li>
+        ))}
+      </ul>
+      {category.notes && category.notes.length > 0 && (
+        <div className="digital-menu-category-notes">
+          {category.notes.map((note) => <p className="digital-menu-note" key={note.id}>{note[language]}</p>)}
+        </div>
+      )}
+    </section>
+  );
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -238,78 +280,46 @@ export default function MenuPage() {
             <p className="digital-menu-search-results" role="status" aria-live="polite">
               {normalizedSearch
                 ? (visibleItemCount > 0 ? text.searchResults : text.searchEmpty).replace("{count}", String(visibleItemCount))
-                : text.searchAvailable.replace("{count}", String(totalItemCount))}
+                : text.searchAvailable.replace("{count}", String(selectedCategory === "all" ? totalItemCount : visibleItemCount))}
             </p>
           </div>
-          {visibleCategories.length > 0 && (
+          {categories.length > 0 && (
             <nav className="menu-category-nav" aria-label={text.categoryNavLabel}>
-              {visibleCategories.map((category) => <a href={`#menu-${category.id}`} key={category.id}>{category.title[language]}</a>)}
+              <button
+                type="button"
+                className={selectedCategory === "all" ? "active" : ""}
+                aria-pressed={selectedCategory === "all"}
+                aria-controls="menu-category-results"
+                onClick={() => setSelectedCategory("all")}
+              >
+                {text.allCategories}
+              </button>
+              {categories.map((category) => (
+                <button
+                  type="button"
+                  className={selectedCategory === category.id ? "active" : ""}
+                  aria-pressed={selectedCategory === category.id}
+                  aria-controls="menu-category-results"
+                  onClick={() => setSelectedCategory(category.id)}
+                  key={category.id}
+                >
+                  {category.title[language]}
+                </button>
+              ))}
             </nav>
           )}
           <div className="digital-menu-paper" id="menu-category-results">
-            <div className="digital-menu-categories">
-              {paperColumns.map((column, columnIndex) => (
-                <div className="digital-menu-category-column" key={`paper-column-${columnIndex}`}>
-                  {column.map((categoryId) => {
-                    const category = visibleCategories.find((entry) => entry.id === categoryId);
-                    if (!category) return null;
-                    return (
-              <section className="digital-menu-category" id={`menu-${category.id}`} key={category.id}>
-                <div className="digital-menu-category-heading">
-                  <span className="digital-menu-category-number">{String(posterCategoryNumbers[category.id] ?? 0).padStart(2, "0")}</span>
-                  <h2 className="digital-menu-category-title">{category.title[language]}</h2>
-                  <p className="digital-menu-category-description">{category.description[language]}</p>
-                </div>
-                {category.images && category.images.length > 0 && (
-                  <div
-                    className="digital-menu-category-gallery"
-                    role="group"
-                    aria-label={text.categoryPhotos.replace("{category}", category.title[language])}
-                  >
-                    {category.images.map((image) => (
-                      <img src={image} alt="" loading="lazy" decoding="async" key={image} />
-                    ))}
+            <div className={`digital-menu-categories${selectedCategory !== "all" ? " is-filtered" : ""}`}>
+              {selectedCategory === "all" ? (
+                paperColumns.map((column, columnIndex) => (
+                  <div className="digital-menu-category-column" key={`paper-column-${columnIndex}`}>
+                    {column.map((categoryId) => {
+                      const category = visibleCategories.find((entry) => entry.id === categoryId);
+                      return category ? renderCategory(category) : null;
+                    })}
                   </div>
-                )}
-                <ul className="digital-menu-item-list">
-                  {category.items.map((item) => (
-                    <li className={`digital-menu-item${item.image ? " has-image" : ""}`} key={item.name}>
-                      {item.image && (
-                        <img
-                          className="digital-menu-item-image"
-                          src={item.image}
-                          alt={text.productPhotoAlt.replace("{product}", item.name)}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      )}
-                      <div className="digital-menu-item-details">
-                        <h3 className="digital-menu-item-name">{item.name}</h3>
-                        {item.note && (
-                          <p className="digital-menu-item-note">
-                            {item.note[language]}
-                          </p>
-                        )}
-                        {item.temperatures && item.temperatures.length > 0 && (
-                          <p className="digital-menu-item-options" aria-label={text.temperatureLabel}>
-                            {item.temperatures.map((temperature) => text[temperature]).join(" · ")}
-                          </p>
-                        )}
-                      </div>
-                      <strong className="digital-menu-item-price">{priceFormatter.format(item.price)}</strong>
-                    </li>
-                  ))}
-                </ul>
-                {category.notes && category.notes.length > 0 && (
-                  <div className="digital-menu-category-notes">
-                    {category.notes.map((note) => <p className="digital-menu-note" key={note.id}>{note[language]}</p>)}
-                  </div>
-                )}
-              </section>
-                    );
-                  })}
-                </div>
-              ))}
+                ))
+              ) : visibleCategories.map(renderCategory)}
             </div>
           </div>
           <section className="digital-menu-visit">

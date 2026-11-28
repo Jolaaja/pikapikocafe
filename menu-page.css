@@ -1251,6 +1251,46 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
+.menu-category-nav button {
+  min-height: 44px;
+  padding: 9px 13px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--menu-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.menu-category-nav button:hover {
+  border-color: rgba(131, 91, 56, 0.3);
+  background: var(--menu-paper);
+  color: var(--menu-ink);
+}
+
+.menu-category-nav button.active {
+  border-color: var(--menu-espresso);
+  background: var(--menu-espresso);
+  color: var(--menu-paper);
+}
+
+.digital-menu-categories.is-filtered {
+  max-width: 780px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.digital-menu-categories.is-filtered .digital-menu-category {
+  width: 100%;
+}
+
 @media (max-width: 640px) {
   .digital-menu-intro {
     min-height: 252px;
