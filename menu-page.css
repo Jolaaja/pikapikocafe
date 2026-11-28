@@ -685,10 +685,23 @@ button:focus-visible {
   }
 
   .digital-menu-intro {
+    width: 100%;
+    min-width: 0;
     min-height: 400px;
     margin-bottom: 28px;
     padding: 25px 22px 26px;
+    align-items: stretch;
     justify-content: flex-end;
+  }
+
+  .digital-menu-intro > :not(.digital-menu-intro-image) {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .digital-menu-description {
+    width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .digital-menu-intro-image {
@@ -719,6 +732,17 @@ button:focus-visible {
 
   .digital-menu-intro {
     padding-bottom: 28px;
+  }
+
+  .digital-menu-actions {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .poster-download-link {
+    max-width: 100%;
+    flex-wrap: wrap;
+    white-space: normal;
   }
 
   .digital-menu-category-gallery {

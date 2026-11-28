@@ -23,7 +23,10 @@ type MenuCategory = {
   items: MenuItem[];
 };
 
-const categories = menuData.categories as MenuCategory[];
+const categoryOrder = ["coffee", "tea", "mocktail", "milky", "herbal", "main-course", "bowls", "light-meal", "snacks"];
+const categories = [...menuData.categories as MenuCategory[]].sort((first, second) =>
+  categoryOrder.indexOf(first.id) - categoryOrder.indexOf(second.id)
+);
 const foodCategoryIds = new Set(["main-course", "bowls", "snacks", "light-meal"]);
 
 const copy = {
@@ -103,7 +106,7 @@ const priceFormatter = new Intl.NumberFormat("id-ID", { style: "currency", curre
 
 export default function MenuPage() {
   const [search, setSearch] = useState("");
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("id");
   const text = copy[language];
   const normalizedSearch = search.trim().toLocaleLowerCase();
   const visibleCategories = categories

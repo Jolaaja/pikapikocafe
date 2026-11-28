@@ -104,7 +104,7 @@ h2 em {
   place-items: center;
   overflow: hidden;
   background: var(--espresso);
-  animation: site-intro-out 620ms 1180ms var(--ease-in-out) both;
+  animation: site-intro-out 520ms 420ms var(--ease-in-out) both;
 }
 
 .site-intro-media {
@@ -289,6 +289,10 @@ h2 em {
   gap: 27px;
 }
 
+.home-language-switch {
+  flex: 0 0 auto;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -383,35 +387,44 @@ h2 em {
 
 .hero-visual::before {
   position: absolute;
-  z-index: 0;
-  width: 76%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.78), rgba(215, 173, 136, 0.12) 68%, transparent 100%);
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(30, 23, 19, 0.02) 42%, rgba(30, 23, 19, 0.58) 100%);
   content: "";
   pointer-events: none;
 }
 
 .hero-visual img {
-  position: relative;
-  z-index: 1;
-  width: min(86%, 360px);
-  max-height: 74%;
-  object-fit: contain;
-  filter: drop-shadow(0 22px 18px rgba(47, 37, 30, 0.18));
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 700ms var(--ease-premium);
+}
+
+.hero-visual:hover img {
+  transform: scale(1.035);
 }
 
 .hero-visual figcaption {
   position: absolute;
   z-index: 2;
-  right: 30px;
-  bottom: 26px;
-  left: 30px;
-  color: var(--caramel-text);
+  right: auto;
+  bottom: 24px;
+  left: 24px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255, 252, 247, 0.36);
+  border-radius: 999px;
+  background: rgba(40, 37, 34, 0.38);
+  color: var(--paper);
+  backdrop-filter: blur(12px);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
 }
 
@@ -1092,23 +1105,19 @@ h2 {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr 1fr;
-  align-items: start;
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
 }
 
 .gallery-item {
   position: relative;
-  height: 285px;
+  height: clamp(220px, 24vw, 285px);
   margin: 0;
   overflow: hidden;
   border-radius: 8px;
   background: var(--line);
   box-shadow: 0 8px 22px rgba(40, 37, 34, 0.08);
-}
-
-.gallery-item-tall {
-  height: 365px;
 }
 
 .gallery-item img {
@@ -1123,10 +1132,6 @@ h2 {
 
 .gallery-item:nth-child(2) img {
   object-position: center 52%;
-}
-
-.gallery-item-wide {
-  margin-top: 78px;
 }
 
 .gallery-item figcaption {
@@ -1701,6 +1706,39 @@ h2 {
   text-align: right;
 }
 
+.footer-address {
+  max-width: 360px;
+  color: #d6c9bc;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  color: var(--cream);
+  font-size: 12px;
+}
+
+.footer-links a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a span {
+  color: var(--caramel-light);
+}
+
+.footer-links a:hover {
+  color: var(--caramel-light);
+}
+
 .footer-bottom {
   padding-top: 14px;
   display: flex;
@@ -1961,6 +1999,16 @@ html.motion-ready [data-reveal].is-visible {
     margin-left: auto;
   }
 
+  .home-language-switch {
+    gap: 0;
+  }
+
+  .home-language-switch button {
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
   .site-nav a {
     min-height: 44px;
     padding: 5px 0;
@@ -1995,12 +2043,14 @@ html.motion-ready [data-reveal].is-visible {
   }
 
   .hero-visual img {
-    width: min(72%, 250px);
-    max-height: 68%;
+    width: 100%;
+    max-height: none;
   }
 
   .hero-visual figcaption {
+    right: auto;
     bottom: 12px;
+    left: 12px;
     font-size: 8px;
   }
 
@@ -2197,15 +2247,8 @@ html.motion-ready [data-reveal].is-visible {
     gap: 12px;
   }
 
-  .gallery-item,
-  .gallery-item-tall {
+  .gallery-item {
     height: 225px;
-  }
-
-  .gallery-item-wide {
-    height: 230px;
-    margin-top: 0;
-    grid-column: 1 / -1;
   }
 
   .gallery-item figcaption {
@@ -2296,6 +2339,11 @@ html.motion-ready [data-reveal].is-visible {
 
   .footer-note {
     text-align: left;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+    gap: 4px 18px;
   }
 
   .footer-bottom {

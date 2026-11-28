@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { copy } from "./home-copy";
+import { copy, type Language } from "./home-copy";
 import { cafeInfo } from "./cafe-info";
 import cafeBarShelves from "../assets/cafe-bar-shelves.webp";
 import cafeDiningArea from "../assets/cafe-dining-area.webp";
@@ -57,18 +57,29 @@ const menuCards = menuCardDefinitions.map((definition) => {
   return { ...definition, items };
 });
 
+function shouldShowIntro() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    if (window.sessionStorage.getItem("pika-piko-intro-seen")) return false;
+    window.sessionStorage.setItem("pika-piko-intro-seen", "true");
+  } catch {
+    // Keep the intro available if browser storage is disabled.
+  }
+  return true;
+}
+
 const menuIcons = [
   <svg key="coffee" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 19h23v10a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9V19Z" stroke="currentColor" strokeWidth="1.5"/><path d="M33 22h3a5 5 0 0 1 0 10h-4M15 13c0-2 2-2 2-5m7 5c0-2 2-2 2-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>,
   <svg key="mocktail" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 19h24l-2 19H14l-2-19Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="M18 15c0-2 2-2 2-5m8 5c0-2 2-2 2-5M18 25h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>,
   <svg key="food" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 29c4-8 9-12 15-12s11 4 15 12M12 29h24l-3 10H15l-3-10Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M20 17c0-2 2-3 2-6m6 6c0-2 2-3 2-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
 ];
 
-function IntroOverlay({ onFinish }: { onFinish: () => void }) {
+function IntroOverlay({ language, onFinish }: { language: Language; onFinish: () => void }) {
   const [visible, setVisible] = useState(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     if (!visible) return;
-    const timer = window.setTimeout(() => setVisible(false), 2000);
+    const timer = window.setTimeout(() => setVisible(false), 1100);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
@@ -90,20 +101,23 @@ function IntroOverlay({ onFinish }: { onFinish: () => void }) {
         <span className="site-intro-name">pika piko</span>
         <span className="site-intro-caption">CAFE</span>
         <span className="site-intro-rule" />
-        <span className="site-intro-tagline">{copy.en["intro.tagline"]}</span>
+        <span className="site-intro-tagline">{copy[language]["intro.tagline"]}</span>
       </div>
     </div>
   );
 }
 
 export default function HomePage() {
-  const t = (key: string) => copy.en[key] ?? key;
-  const [showIntro, setShowIntro] = useState(
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [language, setLanguage] = useState<Language>("id");
+  const t = (key: string) => copy[language][key] ?? copy.en[key] ?? key;
+  const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
-    document.documentElement.lang = "en";
+    setShowIntro(shouldShowIntro());
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
     document.title = t("page.title");
     const metaValues: Record<string, string> = {
       'meta[name="description"]': t("page.description"),
@@ -120,7 +134,7 @@ export default function HomePage() {
     });
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = `${window.location.origin}/`;
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -166,7 +180,7 @@ export default function HomePage() {
 
   return (
     <div className="antialiased min-h-screen">
-      {showIntro && <IntroOverlay onFinish={() => setShowIntro(false)} />}
+      {showIntro && <IntroOverlay language={language} onFinish={() => setShowIntro(false)} />}
       <a className="skip-link" href="#main-content">{t("skip")}</a>
       <div className="announcement-bar">
         <p><span>PIKA PIKO CAFE</span><i aria-hidden="true">·</i><span>{t("announcement")}</span></p>
@@ -182,6 +196,10 @@ export default function HomePage() {
           <a href="#story"><span>{t("nav.story")}</span></a>
         </nav>
         <div className="header-actions">
+          <div className="language-switch home-language-switch" role="group" aria-label={language === "id" ? "Pilih bahasa" : "Choose language"}>
+            <button type="button" className={language === "id" ? "active" : ""} aria-label="Bahasa Indonesia" aria-pressed={language === "id"} onClick={() => setLanguage("id")}>ID</button>
+            <button type="button" className={language === "en" ? "active" : ""} aria-label="English" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
+          </div>
           <a className="header-link" href="#visit"><span>{t("nav.visit")}</span> <span aria-hidden="true">↗</span></a>
         </div>
       </header>
@@ -198,7 +216,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure className="hero-visual">
-            <img src="/menu-items/cutouts/coffee-latte-art.webp" alt={t("images.coffeeConcept")} fetchPriority="high" decoding="async" />
+            <img src={cafeEspressoBar} alt={t("images.espressoBar")} fetchPriority="high" decoding="async" />
             <figcaption>{t("hero.coffeeCaption")}</figcaption>
           </figure>
         </section>
@@ -260,9 +278,9 @@ export default function HomePage() {
           <div className="gallery-heading" data-reveal><div><p className="eyebrow">{t("gallery.eyebrow")}</p><h2 id="gallery-title"><span>{t("gallery.titleA")}</span><br /><em>{t("gallery.titleB")}</em></h2></div><p>{t("gallery.description")}</p></div>
           <div className="gallery-grid">
             {[
-              ["gallery-item-tall", cafeInteriorSeating, "images.interiorSeating", "gallery.interiorSeating"],
+              ["", cafeInteriorSeating, "images.interiorSeating", "gallery.interiorSeating"],
               ["", teaHerbalDisplay, "images.herbalDisplay", "gallery.herbalDisplay"],
-              ["gallery-item-wide", cafeBarShelves, "images.barShelves", "gallery.barShelves"],
+              ["", cafeBarShelves, "images.barShelves", "gallery.barShelves"],
               ["", cafeGameArea, "images.gameArea", "gallery.gameArea"],
               ["", cafeDiningArea, "images.diningArea", "gallery.diningArea"],
               ["", cafeWindowSeating, "images.windowSeating", "gallery.windowSeating"]
@@ -380,6 +398,12 @@ export default function HomePage() {
       <footer className="site-footer">
         <a className="brand-lockup" href="#home" aria-label={t("brand.top")}><img className="brand-mark brand-mark-footer" src={pikaPikoLogo} alt="" /><span className="wordmark wordmark-footer"><span className="wordmark-name">pika piko</span><span className="wordmark-caption">CAFE</span></span></a>
         <p className="footer-note">{t("footer.note")}</p>
+        <address className="footer-address">{t("footer.address")}</address>
+        <nav className="footer-links" aria-label={language === "id" ? "Kontak Pika Piko Cafe" : "Pika Piko Cafe contact links"}>
+          <a href={cafeInfo.mapsUrl} target="_blank" rel="noopener noreferrer">{t("footer.directions")} <span aria-hidden="true">↗</span></a>
+          <a href={cafeInfo.phoneUrl}>{t("footer.call")} <span aria-hidden="true">↗</span></a>
+          <a href={cafeInfo.instagramUrl} target="_blank" rel="noopener noreferrer">{t("footer.instagram")} <span aria-hidden="true">↗</span></a>
+        </nav>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Pika Piko Cafe</span><a href="#home">{t("footer.top")}</a></div>
       </footer>
     </div>

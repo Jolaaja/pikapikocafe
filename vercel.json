@@ -3,7 +3,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/menu.html", "destination": "/" },
-    { "source": "/menu", "destination": "/" }
+    { "source": "/menu", "destination": "/menu.html" }
+  ],
+  "redirects": [
+    { "source": "/about", "destination": "/#story", "permanent": false },
+    { "source": "/contact", "destination": "/#visit", "permanent": false }
   ]
 }
