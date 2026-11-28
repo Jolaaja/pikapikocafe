@@ -25,13 +25,29 @@ type MenuCategory = {
 };
 
 const categoryOrder = ["coffee", "tea", "mocktail", "milky", "herbal", "main-course", "bowls", "light-meal", "snacks"];
+const paperColumns = [
+  ["coffee", "tea"],
+  ["bowls", "mocktail", "light-meal", "main-course"],
+  ["snacks", "milky", "herbal"]
+];
+const posterCategoryNumbers: Record<string, number> = {
+  "main-course": 1,
+  bowls: 2,
+  snacks: 3,
+  "light-meal": 4,
+  coffee: 5,
+  tea: 6,
+  mocktail: 7,
+  milky: 8,
+  herbal: 9
+};
 const categories = [...menuData.categories as MenuCategory[]].sort((first, second) =>
   categoryOrder.indexOf(first.id) - categoryOrder.indexOf(second.id)
 );
 
 const copy = {
   id: {
-    title: "Menu Pika Piko Cafe",
+    title: "Our Menu",
     description: "Lihat menu kopi, makanan, mocktail, teh, dan minuman herbal Pika Piko Cafe di Cileunyi, Kabupaten Bandung.",
     skip: "Langsung ke menu",
     home: "Pika Piko Cafe — beranda",
@@ -54,6 +70,7 @@ const copy = {
     searchAvailable: "{count} pilihan tersedia",
     searchEmpty: "Belum ketemu? Try kata kunci lain.",
     categoryNavLabel: "Browse kategori menu",
+    backToTop: "Kembali ke atas",
     temperatureLabel: "Serving options",
     cold: "Cold",
     hot: "Hot",
@@ -66,7 +83,7 @@ const copy = {
     footerNote: "Menu dan harga dapat berubah."
   },
   en: {
-    title: "Pika Piko Cafe Menu",
+    title: "Our Menu",
     description: "Explore coffee, food, mocktails, tea, and herbal drinks at Pika Piko Cafe in Cileunyi, Bandung.",
     skip: "Skip to menu",
     home: "Pika Piko Cafe — home",
@@ -89,6 +106,7 @@ const copy = {
     searchAvailable: "{count} items available",
     searchEmpty: "No matches yet. Try another search.",
     categoryNavLabel: "Browse menu categories",
+    backToTop: "Back to top",
     temperatureLabel: "Serving options",
     cold: "Cold",
     hot: "Hot",
@@ -107,6 +125,7 @@ const priceFormatter = new Intl.NumberFormat("id-ID", { style: "currency", curre
 export default function MenuPage() {
   const [search, setSearch] = useState("");
   const [language, setLanguage] = useState<Language>(readLanguagePreference);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const text = copy[language];
   const selectLanguage = (nextLanguage: Language) => {
     setLanguage(nextLanguage);
@@ -162,6 +181,13 @@ export default function MenuPage() {
       window.clearTimeout(timer);
       window.removeEventListener("hashchange", handleHashChange);
     };
+  }, []);
+
+  useEffect(() => {
+    const updateBackToTop = () => setShowBackToTop(window.scrollY > 520);
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTop);
   }, []);
 
   return (
@@ -220,11 +246,17 @@ export default function MenuPage() {
               {visibleCategories.map((category) => <a href={`#menu-${category.id}`} key={category.id}>{category.title[language]}</a>)}
             </nav>
           )}
-          <div className="digital-menu-categories" id="menu-category-results">
-            {visibleCategories.map((category) => (
+          <div className="digital-menu-paper" id="menu-category-results">
+            <div className="digital-menu-categories">
+              {paperColumns.map((column, columnIndex) => (
+                <div className="digital-menu-category-column" key={`paper-column-${columnIndex}`}>
+                  {column.map((categoryId) => {
+                    const category = visibleCategories.find((entry) => entry.id === categoryId);
+                    if (!category) return null;
+                    return (
               <section className="digital-menu-category" id={`menu-${category.id}`} key={category.id}>
                 <div className="digital-menu-category-heading">
-                  <span className="digital-menu-category-number">{String(categories.findIndex((entry) => entry.id === category.id) + 1).padStart(2, "0")}</span>
+                  <span className="digital-menu-category-number">{String(posterCategoryNumbers[category.id] ?? 0).padStart(2, "0")}</span>
                   <h2 className="digital-menu-category-title">{category.title[language]}</h2>
                   <p className="digital-menu-category-description">{category.description[language]}</p>
                 </div>
@@ -274,7 +306,11 @@ export default function MenuPage() {
                   </div>
                 )}
               </section>
-            ))}
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
           <section className="digital-menu-visit">
             <div className="digital-menu-visit-copy">
@@ -295,6 +331,16 @@ export default function MenuPage() {
         </div>
       </main>
       <footer className="digital-menu-footer"><a href="/">{text.footerHome}</a><span>{text.footerNote}</span></footer>
+      <button
+        className={`menu-back-to-top${showBackToTop ? " is-visible" : ""}`}
+        type="button"
+        aria-label={text.backToTop}
+        title={text.backToTop}
+        tabIndex={showBackToTop ? 0 : -1}
+        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
+      >
+        <span aria-hidden="true">↑</span>
+      </button>
     </div>
   );
 }
