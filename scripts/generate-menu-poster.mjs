@@ -171,8 +171,8 @@ const posterSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://w
       <ellipse cx=".5104" cy=".4846" rx=".46875" ry=".4255"/>
     </clipPath>
   </defs>
-  <rect width="1123" height="794" fill="#f5f0e7"/>
-  <rect x="964" y="13" width="132" height="132" rx="12" fill="#fffaf3" stroke="#ded4c6"/>
+  <rect width="1123" height="794" fill="#f4eee4"/>
+  <rect x="964" y="13" width="132" height="132" rx="14" fill="#fffaf3" stroke="#d5c1aa" stroke-width="1.2"/>
   <image x="36" y="20" width="72" height="80" href="${logoHref}" xlink:href="${logoHref}" preserveAspectRatio="none" clip-path="url(#pika-piko-logo-crop)"/>
   <text x="126" y="48" fill="#30221d" font-family="Georgia, serif" font-size="26" font-weight="600">pika piko</text>
   <text x="128" y="64" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="7" letter-spacing="3.1">CAFE</text>
@@ -180,7 +180,7 @@ const posterSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://w
   <text x="40" y="151" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Coffee, food &amp; drinks · Kopi, makanan &amp; minuman</text>
   <image x="970" y="19" width="120" height="120" href="${qrData}" xlink:href="${qrData}" preserveAspectRatio="xMidYMid meet"/>
   <text x="1030" y="155" fill="#30221d" font-family="Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" letter-spacing=".5" text-anchor="middle">SCAN MENU · PINDAI MENU</text>
-  <path d="M36 158h1051" stroke="#cdbca9" stroke-width="1"/>
+  <path d="M36 158h1051" stroke="#c99a70" stroke-width="1.4"/>
   ${posterParts.join("\n  ")}
   <path d="M36 764h1051" stroke="#cdbca9" stroke-width="1"/>
   <text x="38" y="780" fill="#765e4c" font-family="Arial, Helvetica, sans-serif" font-size="7.5">Pindai QR untuk menu digital · Scan the QR for the digital menu</text>
