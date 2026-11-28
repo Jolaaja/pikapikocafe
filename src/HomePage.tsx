@@ -234,14 +234,14 @@ export default function HomePage() {
           </nav>
           <div className="menu-showcase" role="group" aria-label={t("menu.showcaseLabel")}>
             <figure className="menu-showcase-item menu-showcase-coffee" data-reveal>
-              <img src="/menu-items/cutouts/coffee-latte-art.webp" alt={t("images.coffeeConcept")} loading="lazy" decoding="async" />
+              <img src="/menu-illustrations/coffee.svg" alt={t("images.coffeeConcept")} loading="lazy" decoding="async" />
               <figcaption>
                 <span className="menu-showcase-kicker">{t("menu.coffeeConceptKicker")}</span>
                 <span className="menu-showcase-title">{t("menu.coffeeConceptTitle")}</span>
               </figcaption>
             </figure>
             <figure className="menu-showcase-item menu-showcase-food" data-reveal data-reveal-delay="120">
-              <img src="/menu-items/cutouts/steak-burger.webp" alt={t("images.foodConcept")} loading="lazy" decoding="async" />
+              <img src="/menu-illustrations/main-course.svg" alt={t("images.foodConcept")} loading="lazy" decoding="async" />
               <figcaption><span className="menu-showcase-kicker">{t("menu.foodConceptKicker")}</span><span className="menu-showcase-title">{t("menu.foodConceptTitle")}</span></figcaption>
             </figure>
           </div>

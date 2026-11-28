@@ -7,11 +7,11 @@
         "id": "Hidangan utama khas Pika Piko, disajikan dengan bahan segar.",
         "en": "Comforting favorites made with fresh ingredients and Pika Piko flavor."
       },
+      "images": ["/menu-illustrations/main-course.svg"],
       "items": [
         {
           "name": "Steak Burger",
           "price": 35000,
-          "image": "/menu-items/cutouts/steak-burger.webp",
           "note": {
             "id": "Toast lembut dengan daging steak yang juicy dan gurih, disajikan dengan fries dan salad.",
             "en": "Soft toast with juicy, savory steak, served with fries and salad."
@@ -20,7 +20,6 @@
         {
           "name": "Nasi Campur Bali",
           "price": 30000,
-          "image": "/menu-items/cutouts/nasi-campur-bali.webp",
           "note": {
             "id": "Nasi dengan ayam suwir bumbu Bali, sate lilit, lawar, kacang goreng, dan sambal mbe khas Pikako.",
             "en": "Rice with Balinese shredded chicken, sate lilit, lawar, fried peanuts, and Pikako's sambal mbe."
@@ -29,7 +28,6 @@
         {
           "name": "Nasi Goreng",
           "price": 25000,
-          "image": "/menu-items/cutouts/nasi-goreng-pikako.webp",
           "note": {
             "id": "Nasi goreng dengan racikan bumbu khas Pikako yang gurih dan menggugah selera.",
             "en": "Fried rice with Pikako's signature savory, appetizing seasoning."
@@ -44,11 +42,11 @@
         "id": "Pilihan nasi atau mi dengan topping favorit.",
         "en": "Pick rice or noodles, then choose a favorite topping."
       },
+      "images": ["/menu-illustrations/bowls.svg"],
       "items": [
         {
           "name": "Beef Teriyaki",
           "price": 25000,
-          "image": "/menu-items/cutouts/rice-noodles-beef-teriyaki.webp",
           "note": {
             "id": "Pilihan nasi atau mi dengan potongan daging sapi bersaus teriyaki.",
             "en": "Rice or noodles served with sliced beef coated in teriyaki sauce."
@@ -57,7 +55,6 @@
         {
           "name": "Salty Egg",
           "price": 25000,
-          "image": "/menu-items/cutouts/rice-noodles-salty-egg.webp",
           "note": {
             "id": "Pilihan nasi atau mi dengan ayam dan saus salted egg yang creamy dan gurih.",
             "en": "Rice or noodles with chicken and a creamy, savory salted-egg sauce."
@@ -66,7 +63,6 @@
         {
           "name": "Chicken Katsu",
           "price": 25000,
-          "image": "/menu-items/cutouts/rice-noodles-chicken-katsu.webp",
           "note": {
             "id": "Pilihan nasi atau mi dengan chicken katsu renyah dan saus khas Pikako.",
             "en": "Rice or noodles with crispy chicken katsu and Pikako's signature sauce."
@@ -81,11 +77,11 @@
         "id": "Camilan untuk menemani obrolan dan waktu santai.",
         "en": "Easy bites to share over a chat or a coffee."
       },
+      "images": ["/menu-illustrations/snacks.svg"],
       "items": [
         {
           "name": "Risoles",
           "price": 18000,
-          "image": "/menu-items/cutouts/risoles.webp",
           "note": {
             "id": "Aneka risoles berkulit lembut dengan variasi isian dan saus.",
             "en": "A selection of soft-skinned risoles with assorted fillings and dipping sauce."
@@ -94,7 +90,6 @@
         {
           "name": "Cireng Rujak",
           "price": 18000,
-          "image": "/menu-items/cutouts/cireng-rujak.webp",
           "note": {
             "id": "Cireng kenyal dan renyah dengan bumbu rujak manis, asam, dan pedas.",
             "en": "Chewy, crispy cireng served with sweet, tangy, and spicy rujak sauce."
@@ -103,7 +98,6 @@
         {
           "name": "Dimsum",
           "price": 18000,
-          "image": "/menu-items/cutouts/dimsum.webp",
           "note": {
             "id": "Dimsum kukus dengan rasa bervariasi dan saus cocolan asam-pedas manis.",
             "en": "A selection of steamed dimsum with sweet, tangy, and spicy dipping sauce."
@@ -118,11 +112,11 @@
         "id": "Pilihan sajian ringan dan makanan hangat.",
         "en": "A few light bites and warm, comforting dishes."
       },
+      "images": ["/menu-illustrations/light-meal.svg"],
       "items": [
         {
           "name": "Indomie Series",
           "price": 22000,
-          "image": "/menu-items/cutouts/indomie-series.webp",
           "note": {
             "id": "Pilih rebus, goreng, atau nyemek. Dilengkapi telur, bakso, sayuran, dan sambal khas Pikako.",
             "en": "Choose soup, fried, or nyemek style. Served with egg, meatballs, vegetables, and Pikako's signature sambal."
@@ -131,7 +125,6 @@
         {
           "name": "Baso Tahu",
           "price": 20000,
-          "image": "/menu-items/cutouts/baso-tahu.webp",
           "note": {
             "id": "Perpaduan baso dan tahu dengan bumbu kacang khas Pikako.",
             "en": "Meatballs and tofu served with Pikako's signature peanut sauce."
@@ -140,7 +133,6 @@
         {
           "name": "Cuanki Kako",
           "price": 20000,
-          "image": "/menu-items/cutouts/cuanki-kako.webp",
           "note": {
             "id": "Kuah gurih hangat dengan aneka isian cuanki.",
             "en": "A savory, warming broth with assorted cuanki toppings."
@@ -149,7 +141,6 @@
         {
           "name": "Empek-empek Kako",
           "price": 25000,
-          "image": "/menu-items/cutouts/empek-kako.webp",
           "note": {
             "id": "Camilan khas Palembang bertekstur kenyal dan gurih, disajikan dengan kuah cuko.",
             "en": "A chewy, savory Palembang specialty served with tangy, sweet, and spicy cuko."
@@ -164,13 +155,7 @@
         "id": "Pilihan Classic Coffee dan racikan Pikako Series.",
         "en": "Classic coffee favorites alongside our own Pikako Series creations."
       },
-      "images": [
-        "/menu-items/cutouts/coffee-iced.webp",
-        "/menu-items/cutouts/coffee-green.webp",
-        "/menu-items/cutouts/coffee-layered.webp",
-        "/menu-items/cutouts/coffee-milky.webp",
-        "/menu-items/cutouts/coffee-latte-art.webp"
-      ],
+      "images": ["/menu-illustrations/coffee.svg"],
       "items": [
         { "name": "Espresso", "price": 23000, "temperatures": ["hot"] },
         { "name": "Americano", "price": 23000, "temperatures": ["cold", "hot"] },
@@ -194,11 +179,7 @@
         "id": "Teh pilihan yang tersedia panas maupun dingin.",
         "en": "A selection of teas, served hot or over ice."
       },
-      "images": [
-        "/menu-items/cutouts/tea-iced.webp",
-        "/menu-items/cutouts/tea-glass.webp",
-        "/menu-items/cutouts/tea-cup.webp"
-      ],
+      "images": ["/menu-illustrations/tea.svg"],
       "items": [
         { "name": "Teh Tawar", "price": 6000, "temperatures": ["cold", "hot"] },
         { "name": "Teh Manis", "price": 7000, "temperatures": ["cold", "hot"] },
@@ -215,10 +196,7 @@
         "id": "Racikan minuman dingin tanpa alkohol.",
         "en": "Refreshing, alcohol-free drinks made for easy sipping."
       },
-      "images": [
-        "/menu-items/cutouts/mocktail-pink.webp",
-        "/menu-items/cutouts/mocktail-citrus.webp"
-      ],
+      "images": ["/menu-illustrations/mocktail.svg"],
       "items": [
         { "name": "Love Triangle", "price": 23000, "temperatures": ["cold"] },
         { "name": "Pink Blush", "price": 23000, "temperatures": ["cold"] },
@@ -246,10 +224,7 @@
         "id": "Minuman susu dingin dengan pilihan rasa creamy.",
         "en": "Cold, creamy drinks in a range of favorite flavors."
       },
-      "images": [
-        "/menu-items/cutouts/milk-matcha.webp",
-        "/menu-items/cutouts/milk-taro.webp"
-      ],
+      "images": ["/menu-illustrations/milky.svg"],
       "items": [
         { "name": "Matcha Latte", "price": 23000, "temperatures": ["cold"] },
         { "name": "Taro Latte", "price": 23000, "temperatures": ["cold"] },
@@ -282,7 +257,7 @@
         "id": "Racikan artisan tea dan minuman herbal.",
         "en": "A selection of artisan teas and herbal drinks."
       },
-      "images": ["/menu-items/cutouts/herbal-tea.webp"],
+      "images": ["/menu-illustrations/herbal.svg"],
       "notes": [
         { "id": "Semua varian Rp25.000.", "en": "All varieties are Rp25,000." }
       ],
